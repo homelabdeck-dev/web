@@ -53,6 +53,8 @@
   "descriptionBg": "Tuxee is a very small web interface for a Linux machine. It gives you a file manager and terminals in the browser, in tabs and windows you can arrange, and the terminals keep running after you log out. You sign in with a real Linux user. It is made to be a comfortable place to run AI coding agents, and it also works as a light admin console for a server, a tablet or a phone.",
   "taglineEn": "A tiny browser desktop of file managers and terminals that keep running.",
   "taglineBg": "A tiny browser desktop of file managers and terminals that keep running.",
+  "seoTitleEn": "Tuxee: web-based Linux desktop with persistent terminals (Docker, Proxmox LXC) — HomelabDeck",
+  "seoDescriptionEn": "Tuxee puts a file manager and terminals that keep running into your browser. Docker Compose, measured RAM (about 50 MB) and a tested Proxmox LXC install.",
   "useCasesEn": [
     "A comfortable place to run AI coding agents such as aider or OpenCode, with sessions that survive closing the browser.",
     "Light server administration from a laptop, tablet or phone without an SSH client.",
