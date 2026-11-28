@@ -4,7 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 export interface GuideSection {
-  kind: "list" | "steps" | "text" | "code";
+  /** `image`: en[0] = image path under /public, en[1] = alt text, en[2] = optional caption. */
+  kind: "list" | "steps" | "text" | "code" | "image";
   headingEn: string;
   headingBg: string;
   en: string[];

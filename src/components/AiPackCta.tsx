@@ -8,6 +8,7 @@ export const AI_PACK_GUIDES = [
   "comfyui-ai-images-at-home",
   "gpu-passthrough-proxmox-lxc",
   "local-ai-coding-agent-ollama-aider-opencode",
+  "self-hosted-ai-stack-one-gpu",
 ];
 
 export default async function AiPackCta() {

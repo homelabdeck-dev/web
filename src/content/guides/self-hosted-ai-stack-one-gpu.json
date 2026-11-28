@@ -1,0 +1,160 @@
+{
+  "slug": "self-hosted-ai-stack-one-gpu",
+  "date": "2026-11-28",
+  "titleEn": "Our self-hosted AI stack on one RTX 3090: what runs where on Proxmox",
+  "titleBg": "Our self-hosted AI stack on one RTX 3090: what runs where on Proxmox",
+  "descriptionEn": "The whole local AI setup behind HomelabDeck on one page: Ollama with Gemma 4, Open WebUI, ComfyUI, Applio and TTS-WebUI in Proxmox LXC containers sharing one RTX 3090, reached over Tailscale. Container sizes, VRAM, speeds and the house rules that keep it stable.",
+  "descriptionBg": "The whole local AI setup behind HomelabDeck on one page: Ollama with Gemma 4, Open WebUI, ComfyUI, Applio and TTS-WebUI in Proxmox LXC containers sharing one RTX 3090, reached over Tailscale. Container sizes, VRAM, speeds and the house rules that keep it stable.",
+  "image": "/og/self-hosted-ai-stack-one-gpu.jpg",
+  "introEn": [
+    "People keep asking what our local AI setup actually looks like, so here it is on one page. Everything runs on one Proxmox box with one NVIDIA RTX 3090: a chat model, image and video generation, voice cloning and text to speech, each in its own LXC container, all sharing the same GPU.",
+    "The diagram and the numbers below come from our own setup, checked on 2026-11-28 (Proxmox VE 9.2, NVIDIA driver 595.84, Ollama 0.40.17, Open WebUI 0.13.4). Every layer links to a guide or an app page where we installed and measured it."
+  ],
+  "introBg": [
+    "People keep asking what our local AI setup actually looks like, so here it is on one page. Everything runs on one Proxmox box with one NVIDIA RTX 3090: a chat model, image and video generation, voice cloning and text to speech, each in its own LXC container, all sharing the same GPU.",
+    "The diagram and the numbers below come from our own setup, checked on 2026-11-28 (Proxmox VE 9.2, NVIDIA driver 595.84, Ollama 0.40.17, Open WebUI 0.13.4). Every layer links to a guide or an app page where we installed and measured it."
+  ],
+  "rows": [],
+  "apps": [
+    "ollama",
+    "open-webui",
+    "comfyui",
+    "applio",
+    "tts-webui",
+    "tuxee",
+    "tailscale",
+    "anythingllm"
+  ],
+  "sections": [
+    {
+      "kind": "image",
+      "headingEn": "The stack at a glance",
+      "headingBg": "The stack at a glance",
+      "en": [
+        "/guides/self-hosted-ai-stack-one-gpu.webp",
+        "Diagram of the HomelabDeck AI stack in four layers: Tailscale for access; Open WebUI, Tuxee, ComfyUI, Applio and TTS-WebUI interfaces; Ollama with Gemma 4, ComfyUI, Applio and TTS-WebUI engines with their VRAM use; and an RTX 3090 with 24 GB plus the Proxmox host at the bottom",
+        "Four layers, one GPU. Click to open the full-size image."
+      ],
+      "bg": [
+        "/guides/self-hosted-ai-stack-one-gpu.webp",
+        "Diagram of the HomelabDeck AI stack in four layers: Tailscale for access; Open WebUI, Tuxee, ComfyUI, Applio and TTS-WebUI interfaces; Ollama with Gemma 4, ComfyUI, Applio and TTS-WebUI engines with their VRAM use; and an RTX 3090 with 24 GB plus the Proxmox host at the bottom",
+        "Four layers, one GPU. Click to open the full-size image."
+      ]
+    },
+    {
+      "kind": "text",
+      "headingEn": "The idea: one GPU, many small containers",
+      "headingBg": "The idea: one GPU, many small containers",
+      "en": [
+        "Each AI tool lives in its own LXC container with its own memory limit, and all GPU containers see the same RTX 3090 through the host's NVIDIA driver. A container breaks, gets updated or is rebuilt without touching the others, and the GPU is never locked to one virtual machine.",
+        "The trade-off is that there is no VRAM isolation. Any container can fill the card. So the setup works because of a few house rules, listed further down, more than because of any clever software."
+      ],
+      "bg": [
+        "Each AI tool lives in its own LXC container with its own memory limit, and all GPU containers see the same RTX 3090 through the host's NVIDIA driver. A container breaks, gets updated or is rebuilt without touching the others, and the GPU is never locked to one virtual machine.",
+        "The trade-off is that there is no VRAM isolation. Any container can fill the card. So the setup works because of a few house rules, listed further down, more than because of any clever software."
+      ]
+    },
+    {
+      "kind": "list",
+      "headingEn": "Hardware: the bottom layer",
+      "headingBg": "Hardware: the bottom layer",
+      "en": [
+        "GPU: NVIDIA GeForce RTX 3090 with 24 GB of VRAM, driver 595.84 installed on the Proxmox host; the containers get the device files and a matching user-space driver. How to do it: our guide on sharing one NVIDIA GPU between Proxmox LXC containers.",
+        "CPU: an old AMD Athlon X4 740. It has no AVX2, which matters: some Python wheels crash on it (we pin pedalboard 0.9.16 for Applio for exactly this reason). The GPU does the heavy work, so the old CPU is rarely the bottleneck.",
+        "RAM: 15 GB for the whole host, shared by every container. This is the real limit of the box, more than the GPU.",
+        "Storage: models and AI containers sit on a 500 GB SSD pool, separate from the system disk."
+      ],
+      "bg": [
+        "GPU: NVIDIA GeForce RTX 3090 with 24 GB of VRAM, driver 595.84 installed on the Proxmox host; the containers get the device files and a matching user-space driver. How to do it: our guide on sharing one NVIDIA GPU between Proxmox LXC containers.",
+        "CPU: an old AMD Athlon X4 740. It has no AVX2, which matters: some Python wheels crash on it (we pin pedalboard 0.9.16 for Applio for exactly this reason). The GPU does the heavy work, so the old CPU is rarely the bottleneck.",
+        "RAM: 15 GB for the whole host, shared by every container. This is the real limit of the box, more than the GPU.",
+        "Storage: models and AI containers sit on a 500 GB SSD pool, separate from the system disk."
+      ]
+    },
+    {
+      "kind": "list",
+      "headingEn": "Engines: where the models run",
+      "headingBg": "Engines: where the models run",
+      "en": [
+        "Ollama 0.40.17 (LXC, 6 cores, 6 GB RAM). Our only chat model is Gemma 4 26B (the a4b mixture-of-experts build, an 18 GB download). Loaded, the GPU shows about 19 GB in use. Warm answers come at 69 to 129 tokens per second; the first question after a pause waits about 45 seconds while the model loads. We picked Gemma 4 over gpt-oss:20b in a blind comparison on our own prompts.",
+        "ComfyUI (LXC, 4 cores, 14 GB RAM, capped at 13 GB by systemd). An SDXL image (RealVisXL, 1024x1024, 25 steps) takes about 8 seconds and 7 GB of VRAM. Z-Image Turbo and Wan 2.2 video models are installed for heavier jobs. A small timer frees its VRAM after 5 idle minutes so Ollama can have the card.",
+        "Applio (LXC, 4 cores, 8 GB RAM, Docker with mem_limit 6g). RVC voice conversion: training on 7 minutes of our own voice for 200 epochs took about 25 minutes.",
+        "TTS-WebUI (LXC, 6 cores, 12 GB RAM). English text to speech; with Kokoro an 8-second clip takes about 1.7 seconds and 1.2 GB of VRAM."
+      ],
+      "bg": [
+        "Ollama 0.40.17 (LXC, 6 cores, 6 GB RAM). Our only chat model is Gemma 4 26B (the a4b mixture-of-experts build, an 18 GB download). Loaded, the GPU shows about 19 GB in use. Warm answers come at 69 to 129 tokens per second; the first question after a pause waits about 45 seconds while the model loads. We picked Gemma 4 over gpt-oss:20b in a blind comparison on our own prompts.",
+        "ComfyUI (LXC, 4 cores, 14 GB RAM, capped at 13 GB by systemd). An SDXL image (RealVisXL, 1024x1024, 25 steps) takes about 8 seconds and 7 GB of VRAM. Z-Image Turbo and Wan 2.2 video models are installed for heavier jobs. A small timer frees its VRAM after 5 idle minutes so Ollama can have the card.",
+        "Applio (LXC, 4 cores, 8 GB RAM, Docker with mem_limit 6g). RVC voice conversion: training on 7 minutes of our own voice for 200 epochs took about 25 minutes.",
+        "TTS-WebUI (LXC, 6 cores, 12 GB RAM). English text to speech; with Kokoro an 8-second clip takes about 1.7 seconds and 1.2 GB of VRAM."
+      ]
+    },
+    {
+      "kind": "list",
+      "headingEn": "Interfaces: what we actually click on",
+      "headingBg": "Interfaces: what we actually click on",
+      "en": [
+        "Open WebUI 0.13.4 on top of Ollama: a private ChatGPT-style chat for the household, with Gemma 4 as the default model.",
+        "Tuxee (LXC, 2 cores, 3 GB RAM): a browser desktop with terminals that keep running, where aider and OpenCode work against the same Ollama. For agents we use a Gemma 4 alias with a 32k context window.",
+        "The web interfaces of ComfyUI, Applio and TTS-WebUI themselves; none of them needs anything extra in front.",
+        "We also tested AnythingLLM against the same Ollama for questions about our own documents. It works well in Query mode, but we did not keep it running: Open WebUI covers our everyday chat."
+      ],
+      "bg": [
+        "Open WebUI 0.13.4 on top of Ollama: a private ChatGPT-style chat for the household, with Gemma 4 as the default model.",
+        "Tuxee (LXC, 2 cores, 3 GB RAM): a browser desktop with terminals that keep running, where aider and OpenCode work against the same Ollama. For agents we use a Gemma 4 alias with a 32k context window.",
+        "The web interfaces of ComfyUI, Applio and TTS-WebUI themselves; none of them needs anything extra in front.",
+        "We also tested AnythingLLM against the same Ollama for questions about our own documents. It works well in Query mode, but we did not keep it running: Open WebUI covers our everyday chat."
+      ]
+    },
+    {
+      "kind": "list",
+      "headingEn": "Access: how we reach it from anywhere",
+      "headingBg": "Access: how we reach it from anywhere",
+      "en": [
+        "Tailscale runs on the Proxmox host as a subnet router, so a phone or laptop on the tailnet reaches every container by its normal LAN address.",
+        "Open WebUI and ComfyUI also get their own HTTPS addresses on the tailnet with Tailscale Serve, with real certificates and no browser warnings.",
+        "Nothing is forwarded on the router. Nothing in this stack is reachable from the public internet."
+      ],
+      "bg": [
+        "Tailscale runs on the Proxmox host as a subnet router, so a phone or laptop on the tailnet reaches every container by its normal LAN address.",
+        "Open WebUI and ComfyUI also get their own HTTPS addresses on the tailnet with Tailscale Serve, with real certificates and no browser warnings.",
+        "Nothing is forwarded on the router. Nothing in this stack is reachable from the public internet."
+      ]
+    },
+    {
+      "kind": "list",
+      "headingEn": "House rules that keep one GPU and 15 GB of RAM stable",
+      "headingBg": "House rules that keep one GPU and 15 GB of RAM stable",
+      "en": [
+        "One heavy GPU job at a time. A 19 GB chat model and a video generation job do not fit on 24 GB together; we start the job we need and let the other one wait.",
+        "Idle models leave the card: Ollama unloads a model after a few minutes, ComfyUI frees VRAM after 5 idle minutes.",
+        "Every container has a hard memory limit (systemd MemoryMax or Docker mem_limit), so a runaway job is killed inside its container instead of freezing the host.",
+        "Gemma 4 on Ollama needs LLAMA_ARG_CACHE_RAM set (we use 1024 MB). Without it the prompt cache in host RAM grew until Ollama was killed in its 6 GB container after about nine calls.",
+        "Containers that are not in use stay stopped. Most of the stack is started on demand.",
+        "After a host reboot, check the NVIDIA device numbers in the container configs. Two of them can change between boots, and a stale number gives containers a dead GPU."
+      ],
+      "bg": [
+        "One heavy GPU job at a time. A 19 GB chat model and a video generation job do not fit on 24 GB together; we start the job we need and let the other one wait.",
+        "Idle models leave the card: Ollama unloads a model after a few minutes, ComfyUI frees VRAM after 5 idle minutes.",
+        "Every container has a hard memory limit (systemd MemoryMax or Docker mem_limit), so a runaway job is killed inside its container instead of freezing the host.",
+        "Gemma 4 on Ollama needs LLAMA_ARG_CACHE_RAM set (we use 1024 MB). Without it the prompt cache in host RAM grew until Ollama was killed in its 6 GB container after about nine calls.",
+        "Containers that are not in use stay stopped. Most of the stack is started on demand.",
+        "After a host reboot, check the NVIDIA device numbers in the container configs. Two of them can change between boots, and a stale number gives containers a dead GPU."
+      ]
+    },
+    {
+      "kind": "text",
+      "headingEn": "If you want to build something similar",
+      "headingBg": "If you want to build something similar",
+      "en": [
+        "Start at the bottom: get the GPU working in one LXC container first (our GPU-sharing guide), then add Ollama and Open WebUI. That alone gives you a private chat assistant and tells you how much VRAM your models really need.",
+        "Add one tool at a time after that, each in its own container with a memory limit, and only then put Tailscale in front. A 24 GB card is comfortable for this mix; with 12 GB you can still run a smaller chat model, SDXL and TTS, just not all of them loaded at once.",
+        "We are planning an optional paid AI Pack for our free hldeck installer that sets up the Ollama, Open WebUI and ComfyUI part of this stack automatically. The guides here stay free either way."
+      ],
+      "bg": [
+        "Start at the bottom: get the GPU working in one LXC container first (our GPU-sharing guide), then add Ollama and Open WebUI. That alone gives you a private chat assistant and tells you how much VRAM your models really need.",
+        "Add one tool at a time after that, each in its own container with a memory limit, and only then put Tailscale in front. A 24 GB card is comfortable for this mix; with 12 GB you can still run a smaller chat model, SDXL and TTS, just not all of them loaded at once.",
+        "We are planning an optional paid AI Pack for our free hldeck installer that sets up the Ollama, Open WebUI and ComfyUI part of this stack automatically. The guides here stay free either way."
+      ]
+    }
+  ]
+}

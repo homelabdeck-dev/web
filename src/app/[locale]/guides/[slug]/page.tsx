@@ -170,7 +170,23 @@ export default async function GuideDetailPage({
               <h2 className="text-2xl text-black dark:text-zinc-50">
                 {isBg ? section.headingBg : section.headingEn}
               </h2>
-              {section.kind === "code" ? (
+              {section.kind === "image" ? (
+                <figure className="flex flex-col gap-2">
+                  <a href={items[0]} target="_blank" rel="noopener">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={items[0]}
+                      alt={items[1] ?? ""}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full rounded-xl border border-black/[.08] dark:border-white/[.12]"
+                    />
+                  </a>
+                  {items[2] && (
+                    <figcaption className="text-sm text-zinc-500 dark:text-zinc-400">{items[2]}</figcaption>
+                  )}
+                </figure>
+              ) : section.kind === "code" ? (
                 <pre className="overflow-x-auto rounded-xl border border-black/[.08] bg-zinc-50 p-4 text-sm leading-6 text-zinc-800 dark:border-white/[.12] dark:bg-[#20242a] dark:text-zinc-200">
                   <code>{items.join("\n")}</code>
                 </pre>
