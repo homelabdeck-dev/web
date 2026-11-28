@@ -1,0 +1,90 @@
+{
+  "name": "Stirling PDF",
+  "slug": "stirling-pdf",
+  "icon": "stirling-pdf.svg",
+  "category": "notes-docs",
+  "license": "MIT (open-core, some folders proprietary)",
+  "officialRepoUrl": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "officialWebsiteUrl": "https://www.stirling.com",
+  "githubStars": 97653,
+  "updatedAt": "2026-11-28T00:00:00.000Z",
+  "compatibility": {
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "database": {
+      "kind": "Stateless",
+      "label": "No database needed for the tools; settings live in the /configs volume"
+    },
+    "resourceFootprint": {
+      "ramMb": 2048,
+      "cpuCores": 2,
+      "notes": "Measured in a Proxmox LXC (2 cores, 2 GB RAM, Debian 13, Docker, Stirling PDF 3.5.0, memory limit 1.5 GB): about 811 MB right after start, about 1.34 GB after an OCR job, back to about 870 MB a minute later. Startup took 48 seconds. The image is 2.3 GB and the container came to 3.6 GB of disk. Plan 2 GB of RAM for the container; Java holds on to memory after big jobs.",
+      "notesBg": "Measured in a Proxmox LXC (2 cores, 2 GB RAM, Debian 13, Docker, Stirling PDF 3.5.0, memory limit 1.5 GB): about 811 MB right after start, about 1.34 GB after an OCR job, back to about 870 MB a minute later. Startup took 48 seconds. The image is 2.3 GB and the container came to 3.6 GB of disk. Plan 2 GB of RAM for the container; Java holds on to memory after big jobs."
+    }
+  },
+  "screenshots": [
+    {
+      "label": "Tools",
+      "filename": "tools.webp",
+      "altEn": "Stirling PDF 3.5 start screen with Add Files and Process a folder buttons and a long list of PDF tools: merge, compress, convert, OCR, redact, sign, add password, watermark",
+      "altBg": "Stirling PDF 3.5 start screen with Add Files and Process a folder buttons and a long list of PDF tools: merge, compress, convert, OCR, redact, sign, add password, watermark"
+    },
+    {
+      "label": "Merge",
+      "filename": "merge.webp",
+      "altEn": "The Merge tool with two one-page PDFs loaded, previews of both files, sort options and a Merge (2 files) button",
+      "altBg": "The Merge tool with two one-page PDFs loaded, previews of both files, sort options and a Merge (2 files) button"
+    },
+    {
+      "label": "REST API",
+      "filename": "api.webp",
+      "altEn": "Terminal: curl calls to the Stirling PDF API for merge, image to PDF, OCR and compress, all returning 200 in under 6 seconds, the OCR text read back correctly and docker stats showing 1.34 GB of RAM",
+      "altBg": "Terminal: curl calls to the Stirling PDF API for merge, image to PDF, OCR and compress, all returning 200 in under 6 seconds, the OCR text read back correctly and docker stats showing 1.34 GB of RAM"
+    }
+  ],
+  "dockerComposeSnippet": "# Tested by us on 2026-11-28 (Stirling PDF 3.5.0, Docker in a Proxmox LXC).\n# Open http://<host>:8080 - no login with these settings, keep it on your LAN.\nservices:\n  stirling-pdf:\n    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest\n    container_name: stirling-pdf\n    restart: unless-stopped\n    mem_limit: 1536m\n    ports:\n      - \"8080:8080\"\n    volumes:\n      - ./data:/usr/share/tessdata   # extra OCR languages\n      - ./config:/configs\n      - ./logs:/logs\n    environment:\n      DISABLE_ADDITIONAL_FEATURES: \"true\"\n      SECURITY_ENABLELOGIN: \"false\"\n      SYSTEM_DEFAULTLOCALE: en-US\n      SYSTEM_MAXFILESIZE: \"100\"   # MB\n",
+  "alternativeTo": [
+    "Adobe Acrobat",
+    "iLovePDF",
+    "Smallpdf"
+  ],
+  "descriptionEn": "Stirling PDF is a self-hosted PDF toolbox with more than 50 tools: merge, split, compress, convert, OCR, redact, sign, add passwords and watermarks, and more. You use it in the browser like the free online PDF sites, but the files never leave your server. Every tool is also available through a REST API, so scripts and automation tools can use it too.",
+  "descriptionBg": "Stirling PDF is a self-hosted PDF toolbox with more than 50 tools: merge, split, compress, convert, OCR, redact, sign, add passwords and watermarks, and more. You use it in the browser like the free online PDF sites, but the files never leave your server. Every tool is also available through a REST API, so scripts and automation tools can use it too.",
+  "taglineEn": "Every PDF tool you need, in your browser, on your own server.",
+  "taglineBg": "Every PDF tool you need, in your browser, on your own server.",
+  "seoTitleEn": "Stirling PDF self-hosted: Docker in Proxmox LXC, OCR, API and real RAM use — HomelabDeck",
+  "seoDescriptionEn": "Stirling PDF 3.5 tested in Docker in a Proxmox LXC: working compose file, merge, OCR and compress through the API, measured RAM (0.8 to 1.3 GB) and startup time.",
+  "useCasesEn": [
+    "Merge, split, rotate and reorder PDFs without uploading them to a free online PDF site.",
+    "OCR scanned letters so they become searchable, before they go into Paperless-ngx.",
+    "Compress large scans before you email them.",
+    "Automate PDF jobs from scripts or n8n through its REST API, for example merge every invoice of the month."
+  ],
+  "useCasesBg": [
+    "Merge, split, rotate and reorder PDFs without uploading them to a free online PDF site.",
+    "OCR scanned letters so they become searchable, before they go into Paperless-ngx.",
+    "Compress large scans before you email them.",
+    "Automate PDF jobs from scripts or n8n through its REST API, for example merge every invoice of the month."
+  ],
+  "caveatsEn": [
+    "It is a Java app and the heaviest tool in this category: about 0.8 to 1.3 GB of RAM in our test, and a 2.3 GB image. Give the container 2 GB.",
+    "Open-core licence: the core is MIT, but some folders (enterprise and SaaS features) are under a proprietary licence. The self-hosted tools we used need no key.",
+    "With login turned off, anyone who can reach port 8080 can use it. Keep it on your LAN or behind a VPN, or turn on login.",
+    "Files are processed on your server, but large OCR or conversion jobs are CPU-heavy. Our 1-page OCR took 5 seconds on two old cores.",
+    "We ran Docker inside an LXC on our faster data disk. A Docker test on our older system disk once coincided with the whole Proxmox host freezing, so watch disk load if your storage is slow."
+  ],
+  "caveatsBg": [
+    "It is a Java app and the heaviest tool in this category: about 0.8 to 1.3 GB of RAM in our test, and a 2.3 GB image. Give the container 2 GB.",
+    "Open-core licence: the core is MIT, but some folders (enterprise and SaaS features) are under a proprietary licence. The self-hosted tools we used need no key.",
+    "With login turned off, anyone who can reach port 8080 can use it. Keep it on your LAN or behind a VPN, or turn on login.",
+    "Files are processed on your server, but large OCR or conversion jobs are CPU-heavy. Our 1-page OCR took 5 seconds on two old cores.",
+    "We ran Docker inside an LXC on our faster data disk. A Docker test on our older system disk once coincided with the whole Proxmox host freezing, so watch disk load if your storage is slow."
+  ],
+  "relatedApps": [
+    "paperless-ngx",
+    "n8n",
+    "syncthing"
+  ]
+}
