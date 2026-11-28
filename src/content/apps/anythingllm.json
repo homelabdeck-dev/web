@@ -1,0 +1,96 @@
+{
+  "name": "AnythingLLM",
+  "slug": "anythingllm",
+  "icon": "anythingllm.webp",
+  "category": "ai-audio",
+  "license": "MIT",
+  "officialRepoUrl": "https://github.com/Mintplex-Labs/anything-llm",
+  "officialWebsiteUrl": "https://anythingllm.com",
+  "githubStars": 68725,
+  "updatedAt": "2026-11-28T00:00:00.000Z",
+  "compatibility": {
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "database": {
+      "kind": "SQLite",
+      "label": "SQLite for app data plus a built-in LanceDB vector database, both in the storage folder"
+    },
+    "resourceFootprint": {
+      "ramMb": 1024,
+      "cpuCores": 2,
+      "notes": "Measured in a Proxmox LXC (2 cores, 3 GB RAM, Debian 13, Docker, AnythingLLM 1.20.0), with the model running in Ollama in another container: AnythingLLM used about 480 MB of RAM after start and was between 300 and 500 MB in our spot checks while embedding and chatting. Ready 16 seconds after start. The image is 3.5 GB; the whole container came to 5 GB of disk, and the data folder was 25 MB after one workspace and one document. The model itself needs its own memory: our Gemma 4 26B uses about 18 GB of GPU memory in Ollama.",
+      "notesBg": "Measured in a Proxmox LXC (2 cores, 3 GB RAM, Debian 13, Docker, AnythingLLM 1.20.0), with the model running in Ollama in another container: AnythingLLM used about 480 MB of RAM after start and was between 300 and 500 MB in our spot checks while embedding and chatting. Ready 16 seconds after start. The image is 3.5 GB; the whole container came to 5 GB of disk, and the data folder was 25 MB after one workspace and one document. The model itself needs its own memory: our Gemma 4 26B uses about 18 GB of GPU memory in Ollama."
+    }
+  },
+  "screenshots": [
+    {
+      "label": "Answer from a document",
+      "filename": "document-answer.webp",
+      "altEn": "AnythingLLM chat in Query mode answering that the guest Wi-Fi is called lab-guest and the DNS filter runs on container 101, with a Sources button pointing to the embedded document",
+      "altBg": "AnythingLLM chat in Query mode answering that the guest Wi-Fi is called lab-guest and the DNS filter runs on container 101, with a Sources button pointing to the embedded document"
+    },
+    {
+      "label": "Chat mode: Query",
+      "filename": "chat-mode-query.webp",
+      "altEn": "Workspace Chat Settings with the chat mode switched from Agent to Query, which answers only when document context is found",
+      "altBg": "Workspace Chat Settings with the chat mode switched from Agent to Query, which answers only when document context is found"
+    },
+    {
+      "label": "Agent mode searched the web",
+      "filename": "agent-web-search.webp",
+      "altEn": "In the default Agent mode the same question got no answer from the documents, and the Sources show website icons because the agent ran a web search",
+      "altBg": "In the default Agent mode the same question got no answer from the documents, and the Sources show website icons because the agent ran a web search"
+    },
+    {
+      "label": "First answer",
+      "filename": "first-answer.webp",
+      "altEn": "AnythingLLM answering a question about nightly backups and a contract number from an attached file, using gemma4:26b-a4b through Ollama",
+      "altBg": "AnythingLLM answering a question about nightly backups and a contract number from an attached file, using gemma4:26b-a4b through Ollama"
+    }
+  ],
+  "dockerComposeSnippet": "# Tested by us on 2026-11-28 (AnythingLLM 1.20.0, Docker in a Proxmox LXC).\n# Before the first start: mkdir -p storage && touch storage/.env && chown -R 1000:1000 storage\nservices:\n  anythingllm:\n    image: mintplexlabs/anythingllm:latest\n    container_name: anythingllm\n    restart: unless-stopped\n    mem_limit: 2g\n    cap_add:\n      - SYS_ADMIN\n    ports:\n      - \"3001:3001\"\n    environment:\n      STORAGE_DIR: /app/server/storage\n    volumes:\n      - ./storage:/app/server/storage\n      - ./storage/.env:/app/server/.env\n",
+  "alternativeTo": [
+    "ChatGPT file uploads",
+    "NotebookLM",
+    "Dify"
+  ],
+  "descriptionEn": "AnythingLLM is an all-in-one app for chatting with your own documents. You upload PDFs, text files or web pages into a workspace, it splits and embeds them into a built-in vector database, and a language model answers questions from them with sources. It connects to local models through Ollama or to cloud providers, ships its own embedding model and vector database, and adds agents with tools such as web browsing.",
+  "descriptionBg": "AnythingLLM is an all-in-one app for chatting with your own documents. You upload PDFs, text files or web pages into a workspace, it splits and embeds them into a built-in vector database, and a language model answers questions from them with sources. It connects to local models through Ollama or to cloud providers, ships its own embedding model and vector database, and adds agents with tools such as web browsing.",
+  "taglineEn": "Chat with your own documents on your own server.",
+  "taglineBg": "Chat with your own documents on your own server.",
+  "seoTitleEn": "AnythingLLM with Ollama on Proxmox: tested setup, Query mode, RAM — HomelabDeck",
+  "seoDescriptionEn": "AnythingLLM 1.20 in Docker in a Proxmox LXC with Ollama: compose file, embedding documents, why to switch from Agent to Query mode, and measured RAM (about 0.5 GB).",
+  "useCasesEn": [
+    "Ask questions about your own manuals, notes and PDFs, with the answer pointing to the source.",
+    "A private ChatGPT-style chat for the household on top of a local Ollama model.",
+    "Separate workspaces per topic, such as homelab docs, car papers or work notes, each with its own documents.",
+    "Agents that can summarise documents or browse the web, when you want that and turn it on knowingly."
+  ],
+  "useCasesBg": [
+    "Ask questions about your own manuals, notes and PDFs, with the answer pointing to the source.",
+    "A private ChatGPT-style chat for the household on top of a local Ollama model.",
+    "Separate workspaces per topic, such as homelab docs, car papers or work notes, each with its own documents.",
+    "Agents that can summarise documents or browse the web, when you want that and turn it on knowingly."
+  ],
+  "caveatsEn": [
+    "Since version 1.20 a new workspace starts in Agent mode. In our test the agent did not find the answer in its memory and sent our question to a web search. Switch the workspace to Query mode if you want answers only from your own documents.",
+    "Attaching a file in the chat box only adds it to that conversation. To make it searchable for the whole workspace, upload it with the workspace's upload button and choose Save and Embed.",
+    "It does not run models itself. Point it at Ollama or another provider; the quality and speed of answers depend on that model and its hardware.",
+    "The single-user setup has no login. Turn on multi-user mode or keep it on your LAN or behind a VPN.",
+    "The first embedding downloads a small embedding model (about 23 MB) from the internet; after that it runs locally."
+  ],
+  "caveatsBg": [
+    "Since version 1.20 a new workspace starts in Agent mode. In our test the agent did not find the answer in its memory and sent our question to a web search. Switch the workspace to Query mode if you want answers only from your own documents.",
+    "Attaching a file in the chat box only adds it to that conversation. To make it searchable for the whole workspace, upload it with the workspace's upload button and choose Save and Embed.",
+    "It does not run models itself. Point it at Ollama or another provider; the quality and speed of answers depend on that model and its hardware.",
+    "The single-user setup has no login. Turn on multi-user mode or keep it on your LAN or behind a VPN.",
+    "The first embedding downloads a small embedding model (about 23 MB) from the internet; after that it runs locally."
+  ],
+  "relatedApps": [
+    "ollama",
+    "open-webui",
+    "stirling-pdf"
+  ]
+}
