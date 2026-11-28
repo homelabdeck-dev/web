@@ -1,0 +1,96 @@
+{
+  "name": "Nextcloud",
+  "slug": "nextcloud",
+  "icon": "nextcloud.svg",
+  "category": "cloud-storage-files",
+  "license": "AGPL-3.0",
+  "officialRepoUrl": "https://github.com/nextcloud/all-in-one",
+  "officialWebsiteUrl": "https://nextcloud.com",
+  "githubStars": 37668,
+  "updatedAt": "2026-11-28T00:00:00.000Z",
+  "compatibility": {
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "database": {
+      "kind": "PostgreSQL",
+      "label": "PostgreSQL, set up and managed by All-in-One, plus Redis for caching"
+    },
+    "resourceFootprint": {
+      "ramMb": 2048,
+      "cpuCores": 2,
+      "notes": "Measured in a Proxmox VM (2 cores, 4 GB RAM, Debian 13) with Nextcloud All-in-One 15.1.1 and Nextcloud Hub 26 (35.0.3), with the office suite, Talk and Whiteboard turned off: the seven containers used about 475 MB of RAM right after install and about 0.9 GB after the first login and a 100 MB upload; the VM showed 1.3 GB of its 4 GB in use. Images took 2.1 GB and the VM disk 4.9 GB before any real data. An office suite or Talk adds more.",
+      "notesBg": "Measured in a Proxmox VM (2 cores, 4 GB RAM, Debian 13) with Nextcloud All-in-One 15.1.1 and Nextcloud Hub 26 (35.0.3), with the office suite, Talk and Whiteboard turned off: the seven containers used about 475 MB of RAM right after install and about 0.9 GB after the first login and a 100 MB upload; the VM showed 1.3 GB of its 4 GB in use. Images took 2.1 GB and the VM disk 4.9 GB before any real data. An office suite or Talk adds more."
+    }
+  },
+  "screenshots": [
+    {
+      "label": "Files",
+      "filename": "files.webp",
+      "altEn": "Nextcloud Hub 26 Files app in dark mode with the default folders, the welcome Readme and a 100 MB test file uploaded over WebDAV",
+      "altBg": "Nextcloud Hub 26 Files app in dark mode with the default folders, the welcome Readme and a 100 MB test file uploaded over WebDAV"
+    },
+    {
+      "label": "AIO containers",
+      "filename": "aio-containers.webp",
+      "altEn": "Nextcloud All-in-One interface listing six running containers: Apache and Caddy, PostgreSQL, Nextcloud, Client Push, Redis and Imaginary, all up to date",
+      "altBg": "Nextcloud All-in-One interface listing six running containers: Apache and Caddy, PostgreSQL, Nextcloud, Client Push, Redis and Imaginary, all up to date"
+    },
+    {
+      "label": "AIO optional containers",
+      "filename": "aio-optional-containers.webp",
+      "altEn": "Nextcloud AIO 15.1.1 page with the Download and start containers button and the choice of office suite: Euro-Office or Collabora Online",
+      "altBg": "Nextcloud AIO 15.1.1 page with the Download and start containers button and the choice of office suite: Euro-Office or Collabora Online"
+    },
+    {
+      "label": "Tailscale Serve",
+      "filename": "aio-tailscale.webp",
+      "altEn": "Terminal: tailscale serve publishing AIO's Apache port 11000 on a ts.net address, the AIO container failing to resolve that name, a 100 MB WebDAV upload in 3.6 seconds and docker stats per container",
+      "altBg": "Terminal: tailscale serve publishing AIO's Apache port 11000 on a ts.net address, the AIO container failing to resolve that name, a 100 MB WebDAV upload in 3.6 seconds and docker stats per container"
+    }
+  ],
+  "dockerComposeSnippet": "# Compose form of the docker run command we tested on 2026-11-28\n# (Debian 13 VM, AIO 15.1.1, behind Tailscale Serve).\n# Then run: tailscale serve --bg 11000   and open https://<vm-ip>:8080 for the AIO setup.\nservices:\n  nextcloud-aio-mastercontainer:\n    image: ghcr.io/nextcloud-releases/all-in-one:latest\n    init: true\n    restart: always\n    container_name: nextcloud-aio-mastercontainer  # do not change\n    ports:\n      - \"8080:8080\"   # AIO interface\n    environment:\n      APACHE_PORT: 11000\n      APACHE_IP_BINDING: 127.0.0.1\n      SKIP_DOMAIN_VALIDATION: \"true\"  # needed behind Tailscale Serve\n    volumes:\n      - nextcloud_aio_mastercontainer:/mnt/docker-aio-config  # do not change\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n\nvolumes:\n  nextcloud_aio_mastercontainer:\n    name: nextcloud_aio_mastercontainer\n",
+  "alternativeTo": [
+    "Google Drive",
+    "Dropbox",
+    "iCloud Drive"
+  ],
+  "descriptionEn": "Nextcloud is a self-hosted cloud: files with sync clients for every platform, sharing links, calendar, contacts, photos and hundreds of apps. Nextcloud All-in-One (AIO) is the official way to install it: one mastercontainer sets up and updates Nextcloud, PostgreSQL, Redis, the web server and optional extras such as an office suite, Talk and backups.",
+  "descriptionBg": "Nextcloud is a self-hosted cloud: files with sync clients for every platform, sharing links, calendar, contacts, photos and hundreds of apps. Nextcloud All-in-One (AIO) is the official way to install it: one mastercontainer sets up and updates Nextcloud, PostgreSQL, Redis, the web server and optional extras such as an office suite, Talk and backups.",
+  "taglineEn": "Your own Google Drive, calendar and contacts, on your own server.",
+  "taglineBg": "Your own Google Drive, calendar and contacts, on your own server.",
+  "seoTitleEn": "Nextcloud AIO on Proxmox: VM setup behind Tailscale, tested RAM — HomelabDeck",
+  "seoDescriptionEn": "Nextcloud All-in-One 15.1 in a Proxmox VM behind Tailscale Serve: the startup command, the domain-check workaround, which extras to switch off, and measured RAM and upload speed.",
+  "useCasesEn": [
+    "Replace Google Drive or Dropbox: files, sharing links and phone photo upload on your own server.",
+    "Calendar and contacts for the household, synced to phones with CalDAV and CardDAV.",
+    "A private file server you open over Tailscale from anywhere, with no ports open on the router.",
+    "Shared folders for a family or a small team, with versions and a trash bin."
+  ],
+  "useCasesBg": [
+    "Replace Google Drive or Dropbox: files, sharing links and phone photo upload on your own server.",
+    "Calendar and contacts for the household, synced to phones with CalDAV and CardDAV.",
+    "A private file server you open over Tailscale from anywhere, with no ports open on the router.",
+    "Shared folders for a family or a small team, with versions and a trash bin."
+  ],
+  "caveatsEn": [
+    "We ran AIO in a Proxmox VM, where Docker behaves as on a normal server. It can run in an LXC container too, but AIO's documentation notes that its backup container then needs FUSE enabled.",
+    "Behind Tailscale Serve the AIO domain check fails: the containers cannot resolve the *.ts.net name. Start the mastercontainer with SKIP_DOMAIN_VALIDATION=true.",
+    "With Tailscale Serve, some of Nextcloud's own setup checks (data directory protection, JavaScript file types) stay as warnings because Nextcloud cannot reach its own tailnet address from inside Docker.",
+    "AIO turns on an office suite, Talk and Whiteboard by default. Each adds containers and memory; switch off what you do not need before the first start.",
+    "Every user, app and file lives on your server, so backups are your job. AIO has a built-in BorgBackup feature; set it up before you move real data in."
+  ],
+  "caveatsBg": [
+    "We ran AIO in a Proxmox VM, where Docker behaves as on a normal server. It can run in an LXC container too, but AIO's documentation notes that its backup container then needs FUSE enabled.",
+    "Behind Tailscale Serve the AIO domain check fails: the containers cannot resolve the *.ts.net name. Start the mastercontainer with SKIP_DOMAIN_VALIDATION=true.",
+    "With Tailscale Serve, some of Nextcloud's own setup checks (data directory protection, JavaScript file types) stay as warnings because Nextcloud cannot reach its own tailnet address from inside Docker.",
+    "AIO turns on an office suite, Talk and Whiteboard by default. Each adds containers and memory; switch off what you do not need before the first start.",
+    "Every user, app and file lives on your server, so backups are your job. AIO has a built-in BorgBackup feature; set it up before you move real data in."
+  ],
+  "relatedApps": [
+    "tailscale",
+    "syncthing",
+    "immich"
+  ]
+}
