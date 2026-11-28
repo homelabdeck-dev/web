@@ -1,0 +1,96 @@
+{
+  "name": "Tailscale",
+  "slug": "tailscale",
+  "icon": "tailscale.svg",
+  "category": "networking",
+  "license": "BSD-3-Clause",
+  "officialRepoUrl": "https://github.com/tailscale/tailscale",
+  "officialWebsiteUrl": "https://tailscale.com",
+  "githubStars": 39793,
+  "updatedAt": "2026-11-28T00:00:00.000Z",
+  "compatibility": {
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "database": {
+      "kind": "Stateless",
+      "label": "No database. Each device keeps its keys in /var/lib/tailscale; the device list and access rules live on Tailscale's coordination server"
+    },
+    "resourceFootprint": {
+      "ramMb": 64,
+      "cpuCores": 0.5,
+      "notes": "Measured on our Proxmox box (Tailscale 1.104.7, Debian 13): tailscaled used about 40 MB of RAM in a fresh 512 MB LXC (the whole container showed 41 MB used), about 37 MB in userspace mode, about 42 MB in our Ollama LXC that also serves two HTTPS sites, and about 53 MB on the Proxmox host, which is also a subnet router for the whole LAN. The install added about 0.8 GB to a bare Debian 13 template. CPU is near zero when idle.",
+      "notesBg": "Measured on our Proxmox box (Tailscale 1.104.7, Debian 13): tailscaled used about 40 MB of RAM in a fresh 512 MB LXC (the whole container showed 41 MB used), about 37 MB in userspace mode, about 42 MB in our Ollama LXC that also serves two HTTPS sites, and about 53 MB on the Proxmox host, which is also a subnet router for the whole LAN. The install added about 0.8 GB to a bare Debian 13 template. CPU is near zero when idle."
+    }
+  },
+  "screenshots": [
+    {
+      "label": "Machines",
+      "filename": "machines.webp",
+      "altEn": "Tailscale admin console Machines page with eight devices: the Proxmox host with a Subnets badge, several LXC containers, a Windows laptop, an Android phone and a car head unit, with versions and last-seen status",
+      "altBg": "Tailscale admin console Machines page with eight devices: the Proxmox host with a Subnets badge, several LXC containers, a Windows laptop, an Android phone and a car head unit, with versions and last-seen status"
+    },
+    {
+      "label": "Subnet route",
+      "filename": "subnet-routes.webp",
+      "altEn": "The Edit subnet routes dialog for the Proxmox host with the 192.168.1.0/24 route approved and a key expiry warning",
+      "altBg": "The Edit subnet routes dialog for the Proxmox host with the 192.168.1.0/24 route approved and a key expiry warning"
+    },
+    {
+      "label": "HTTPS with Serve",
+      "filename": "serve.webp",
+      "altEn": "Terminal in a Proxmox LXC: tailscale serve --bg 8000 publishes a local web server at an https ts.net address inside the tailnet, and curl from another device returns the page",
+      "altBg": "Terminal in a Proxmox LXC: tailscale serve --bg 8000 publishes a local web server at an https ts.net address inside the tailnet, and curl from another device returns the page"
+    },
+    {
+      "label": "Missing TUN error",
+      "filename": "tun-error.webp",
+      "altEn": "Terminal showing tailscaled failing in an LXC container without TUN passthrough: CreateTUN tailscale0 failed, /dev/net/tun does not exist",
+      "altBg": "Terminal showing tailscaled failing in an LXC container without TUN passthrough: CreateTUN tailscale0 failed, /dev/net/tun does not exist"
+    }
+  ],
+  "dockerComposeSnippet": "# Official image. We installed Tailscale natively (apt) in our LXC containers,\n# so this Docker variant is untested by us.\n# Create an auth key in the admin console (Settings > Keys) first.\nservices:\n  tailscale:\n    image: tailscale/tailscale:latest\n    container_name: tailscale\n    hostname: homelab-docker\n    restart: unless-stopped\n    environment:\n      - TS_AUTHKEY=tskey-auth-change-me\n      - TS_STATE_DIR=/var/lib/tailscale\n      - TS_USERSPACE=false\n    volumes:\n      - tailscale-state:/var/lib/tailscale\n    devices:\n      - /dev/net/tun:/dev/net/tun\n    cap_add:\n      - NET_ADMIN\n      - NET_RAW\n\nvolumes:\n  tailscale-state:\n",
+  "alternativeTo": [
+    "Port forwarding",
+    "OpenVPN",
+    "TeamViewer"
+  ],
+  "descriptionEn": "Tailscale connects your devices into one private network, called a tailnet, built on WireGuard. Your phone, laptop and homelab containers can reach each other from anywhere without opening a single port on your router. A Proxmox host can act as a subnet router so the whole LAN is reachable, and Tailscale Serve gives any local web app an HTTPS address with a real certificate that only your own devices can open.",
+  "descriptionBg": "Tailscale connects your devices into one private network, called a tailnet, built on WireGuard. Your phone, laptop and homelab containers can reach each other from anywhere without opening a single port on your router. A Proxmox host can act as a subnet router so the whole LAN is reachable, and Tailscale Serve gives any local web app an HTTPS address with a real certificate that only your own devices can open.",
+  "taglineEn": "Reach your homelab from anywhere without opening a single port.",
+  "taglineBg": "Reach your homelab from anywhere without opening a single port.",
+  "seoTitleEn": "Tailscale on Proxmox: LXC setup, subnet router and HTTPS with Serve — HomelabDeck",
+  "seoDescriptionEn": "Tailscale in a Proxmox LXC: the two TUN config lines, the exact error without them, a subnet router for your LAN, HTTPS with Serve and measured RAM (about 40 MB).",
+  "useCasesEn": [
+    "Open your self-hosted apps from your phone or laptop while away from home, with no port forwarding.",
+    "Turn the Proxmox host into a subnet router so every device on the home LAN is reachable over the tailnet.",
+    "Give a web app such as Open WebUI an https://name.ts.net address with a real certificate, visible only to your devices.",
+    "SSH into the server from a phone over the tailnet instead of exposing port 22."
+  ],
+  "useCasesBg": [
+    "Open your self-hosted apps from your phone or laptop while away from home, with no port forwarding.",
+    "Turn the Proxmox host into a subnet router so every device on the home LAN is reachable over the tailnet.",
+    "Give a web app such as Open WebUI an https://name.ts.net address with a real certificate, visible only to your devices.",
+    "SSH into the server from a phone over the tailnet instead of exposing port 22."
+  ],
+  "caveatsEn": [
+    "The client is open source, but the coordination server (login, device list, access rules) is Tailscale's hosted service. Tailscale offers a free Personal plan for home use. For a fully self-hosted control server, look at Headscale.",
+    "Inside an unprivileged LXC container tailscaled will not start without two lines that pass /dev/net/tun through, or without userspace mode.",
+    "The first request to a new Serve address can take around half a minute while the certificate is issued. Later requests are fast.",
+    "Device keys expire after a few months by default. Disable key expiry for servers such as a subnet router, or they drop off until you log in again.",
+    "tailscale logout does not remove a device from the admin console. Remove old test devices there by hand."
+  ],
+  "caveatsBg": [
+    "The client is open source, but the coordination server (login, device list, access rules) is Tailscale's hosted service. Tailscale offers a free Personal plan for home use. For a fully self-hosted control server, look at Headscale.",
+    "Inside an unprivileged LXC container tailscaled will not start without two lines that pass /dev/net/tun through, or without userspace mode.",
+    "The first request to a new Serve address can take around half a minute while the certificate is issued. Later requests are fast.",
+    "Device keys expire after a few months by default. Disable key expiry for servers such as a subnet router, or they drop off until you log in again.",
+    "tailscale logout does not remove a device from the admin console. Remove old test devices there by hand."
+  ],
+  "relatedApps": [
+    "nginx-proxy-manager",
+    "adguard-home",
+    "open-webui"
+  ]
+}
