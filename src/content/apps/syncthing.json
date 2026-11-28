@@ -1,0 +1,90 @@
+{
+  "name": "Syncthing",
+  "slug": "syncthing",
+  "icon": "syncthing.svg",
+  "category": "cloud-storage-files",
+  "license": "MPL-2.0",
+  "officialRepoUrl": "https://github.com/syncthing/syncthing",
+  "officialWebsiteUrl": "https://syncthing.net",
+  "githubStars": 90963,
+  "updatedAt": "2026-11-28T00:00:00.000Z",
+  "compatibility": {
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "database": {
+      "kind": "Other",
+      "label": "Built-in index database in the user's state folder (~/.local/state/syncthing); no external database"
+    },
+    "resourceFootprint": {
+      "ramMb": 128,
+      "cpuCores": 1,
+      "notes": "Measured in two Proxmox LXC containers (1 core, 512 MB, Debian 13, Syncthing 2.1.7): each container used 47 to 77 MB of RAM in total, with the main Syncthing process at 40 MB idle and about 75 MB after syncing a 1 GB file. A 1 GB file took 57 seconds end to end on one core of an old AMD Athlon, and 2000 small files took 26 seconds. The container with Syncthing installed came to 750 MB of disk. Hashing is CPU-bound, so more or faster cores sync large files faster.",
+      "notesBg": "Measured in two Proxmox LXC containers (1 core, 512 MB, Debian 13, Syncthing 2.1.7): each container used 47 to 77 MB of RAM in total, with the main Syncthing process at 40 MB idle and about 75 MB after syncing a 1 GB file. A 1 GB file took 57 seconds end to end on one core of an old AMD Athlon, and 2000 small files took 26 seconds. The container with Syncthing installed came to 750 MB of disk. Hashing is CPU-bound, so more or faster cores sync large files faster."
+    }
+  },
+  "screenshots": [
+    {
+      "label": "Dashboard",
+      "filename": "dashboard.webp",
+      "altEn": "Syncthing web interface: a shared folder with 2,001 files and about 1.04 GiB, up to date, simple file versioning keeping 5 versions, and a remote device connected over TCP LAN",
+      "altBg": "Syncthing web interface: a shared folder with 2,001 files and about 1.04 GiB, up to date, simple file versioning keeping 5 versions, and a remote device connected over TCP LAN"
+    },
+    {
+      "label": "Restore versions",
+      "filename": "restore-versions.webp",
+      "altEn": "Syncthing Restore Versions dialog listing an overwritten notes.md and a deleted file in the docs folder, with a date filter and a Restore button",
+      "altBg": "Syncthing Restore Versions dialog listing an overwritten notes.md and a deleted file in the docs folder, with a date filter and a Restore button"
+    },
+    {
+      "label": "File versioning settings",
+      "filename": "file-versioning.webp",
+      "altEn": "Syncthing Edit Folder dialog on the File Versioning tab: Simple File Versioning, keep 5 versions, stored in the .stversions directory",
+      "altBg": "Syncthing Edit Folder dialog on the File Versioning tab: Simple File Versioning, keep 5 versions, stored in the .stversions directory"
+    }
+  ],
+  "dockerComposeSnippet": "# Official image. We installed Syncthing natively (apt) in our LXC containers,\n# so this Docker variant is untested by us.\n# Web UI on http://<host>:8384 - set a GUI user and password on first login.\nservices:\n  syncthing:\n    image: syncthing/syncthing:latest\n    container_name: syncthing\n    hostname: homelab-sync\n    restart: unless-stopped\n    environment:\n      - PUID=1000\n      - PGID=1000\n    volumes:\n      - ./syncthing:/var/syncthing\n    ports:\n      - \"8384:8384\"       # web UI\n      - \"22000:22000/tcp\" # sync\n      - \"22000:22000/udp\" # sync (QUIC)\n      - \"21027:21027/udp\" # local discovery\n",
+  "alternativeTo": [
+    "Dropbox",
+    "Google Drive sync",
+    "Resilio Sync"
+  ],
+  "descriptionEn": "Syncthing keeps folders in sync between your own devices, directly from one to another, with no cloud server in the middle. Every device holds a full copy, changes are picked up within seconds, and transfers are encrypted. It runs on Linux, Windows, macOS and Android, uses very little memory, and has a web interface for adding devices and folders. With file versioning turned on, overwritten and deleted files are kept for a while instead of disappearing everywhere at once.",
+  "descriptionBg": "Syncthing keeps folders in sync between your own devices, directly from one to another, with no cloud server in the middle. Every device holds a full copy, changes are picked up within seconds, and transfers are encrypted. It runs on Linux, Windows, macOS and Android, uses very little memory, and has a web interface for adding devices and folders. With file versioning turned on, overwritten and deleted files are kept for a while instead of disappearing everywhere at once.",
+  "taglineEn": "Sync folders between your own devices, no cloud in the middle.",
+  "taglineBg": "Sync folders between your own devices, no cloud in the middle.",
+  "seoTitleEn": "Syncthing on Proxmox LXC: setup, file versioning and real sync speed — HomelabDeck",
+  "seoDescriptionEn": "Syncthing 2 in a Proxmox LXC: official apt install, CLI setup, file versioning, measured RAM (47-77 MB) and sync times for a 1 GB file and 2000 small files.",
+  "useCasesEn": [
+    "Keep a documents or notes folder identical on a laptop, a desktop and the homelab server.",
+    "Copy phone photos to the server automatically when the phone is on Wi-Fi.",
+    "Feed a server folder that another app reads, such as a Paperless-ngx consume folder or a music library.",
+    "An always-on copy in the homelab that receives changes from every device, with versioning as a safety net."
+  ],
+  "useCasesBg": [
+    "Keep a documents or notes folder identical on a laptop, a desktop and the homelab server.",
+    "Copy phone photos to the server automatically when the phone is on Wi-Fi.",
+    "Feed a server folder that another app reads, such as a Paperless-ngx consume folder or a music library.",
+    "An always-on copy in the homelab that receives changes from every device, with versioning as a safety net."
+  ],
+  "caveatsEn": [
+    "Sync is not a backup: a deleted or corrupted file is deleted or corrupted on every device. Turn on file versioning, and keep a real backup as well.",
+    "The web UI listens on 127.0.0.1 only by default. If you open it to the LAN, set a GUI user and password first.",
+    "Every device stores a full copy of each shared folder, so plan disk space on all of them.",
+    "Do not run it as a Linux user called sync on Debian: that name already exists as a system user with /bin as its home, and the service fails to start.",
+    "Large files are hashed on the CPU. On one core of an old CPU we saw about 18 MB/s, well below what the network could carry."
+  ],
+  "caveatsBg": [
+    "Sync is not a backup: a deleted or corrupted file is deleted or corrupted on every device. Turn on file versioning, and keep a real backup as well.",
+    "The web UI listens on 127.0.0.1 only by default. If you open it to the LAN, set a GUI user and password first.",
+    "Every device stores a full copy of each shared folder, so plan disk space on all of them.",
+    "Do not run it as a Linux user called sync on Debian: that name already exists as a system user with /bin as its home, and the service fails to start.",
+    "Large files are hashed on the CPU. On one core of an old CPU we saw about 18 MB/s, well below what the network could carry."
+  ],
+  "relatedApps": [
+    "tailscale",
+    "paperless-ngx",
+    "immich"
+  ]
+}
