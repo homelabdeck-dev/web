@@ -17,6 +17,7 @@ export default async function Footer({ locale }: { locale: string }) {
           <Link href="/installer" className={link}>Installer</Link>
           <Link href="/updates" className={link}>{t("updates")}</Link>
           <Link href="/#subscribe" className={link}>{t("newsletter")}</Link>
+          <Link href="/privacy" className={link}>{t("privacy")}</Link>
         </nav>
       </div>
     </footer>

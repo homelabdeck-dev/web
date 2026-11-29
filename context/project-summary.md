@@ -45,6 +45,7 @@ Catalog self-hosted applications with real Proof-of-Work evidence (dashboard/set
 - hldeck installer (2026-11-07): `/en/installer`, `public/install.sh`, `public/hldeck.sh` (copies of github.com/homelabdeck-dev/hldeck, MIT; re-copy on each release). Profiles starter/media/media-lite, CLI status/update/backup/export/wire. Announcement FB post scheduled Thu 2026-11-19 18:00 EET.
 - AI Pack waitlist (2026-11-16): `/en/ai-pack`, a demand test for a planned paid hldeck add-on; nothing is sold yet (see `decisions.md` 2026-11-16).
 - Weekly notes in `src/content/weekly/` (7; newest `2026-w47`, 2026-11-16, Sonarr/Radarr/Prowlarr; every catalog app is covered by a note).
+- Privacy policy at `/en/privacy` (2026-11-29), footer link "Privacy"; update it whenever data collection changes.
 - Light/dark theme toggle in navbar (2026-10-10, replaced the language switcher; site is EN-only since 2026-11-01; /bg redirects to /en) — see `decisions.md`.
 
 ## Important Locations
