@@ -1,0 +1,31 @@
+{
+  "slug": "2026-w48",
+  "date": "2026-11-28",
+  "titleEn": "Week 48: Tailscale, Syncthing, Stirling PDF, AnythingLLM and Nextcloud",
+  "titleBg": "Week 48: Tailscale, Syncthing, Stirling PDF, AnythingLLM and Nextcloud",
+  "summaryEn": "Five of the most searched-for homelab apps join the directory, each tested on our Proxmox box with real memory numbers and its own guide. Plus an overview of our AI stack on one GPU.",
+  "summaryBg": "Five of the most searched-for homelab apps join the directory, each tested on our Proxmox box with real memory numbers and its own guide. Plus an overview of our AI stack on one GPU.",
+  "bodyEn": [
+    "The directory now has 34 apps and 18 guides. This week we added five apps that people search for most often when they start a homelab: Tailscale, Syncthing, Stirling PDF, AnythingLLM and Nextcloud. Each one was installed and tested on our Proxmox box on 2026-11-28, and each has its own step-by-step guide.",
+    "Tailscale puts your phone, laptop and homelab on one private WireGuard network, so you can reach everything from anywhere without opening a port. The tailscaled process used about 40 MB of RAM in a fresh LXC and about 53 MB on the Proxmox host, which also works as a subnet router for the whole LAN.",
+    "Syncthing keeps folders in sync between your own devices, with no cloud in the middle. The main process used about 40 MB of RAM idle and about 75 MB after a 1 GB file, which took 57 seconds on one core of an old AMD Athlon.",
+    "Stirling PDF is a PDF toolbox with more than 50 tools, including OCR, that runs in your browser while the files stay on your server. It is the heaviest of the five: about 811 MB of RAM after start and 1.34 GB after an OCR job, so plan 2 GB for the container.",
+    "AnythingLLM lets you chat with your own documents using a local model. It used 300 to 500 MB of RAM next to our Ollama container, which runs the model on the GPU. Nextcloud runs as All-in-One in a Proxmox VM rather than an LXC; its seven containers used about 0.9 GB of RAM after the first login and an upload, and we reach it through Tailscale Serve.",
+    "Two more additions: a guide that shows our whole self-hosted AI stack on one RTX 3090, with an infographic of what runs where, and a Privacy page that explains exactly what the newsletter form stores."
+  ],
+  "bodyBg": [
+    "The directory now has 34 apps and 18 guides. This week we added five apps that people search for most often when they start a homelab: Tailscale, Syncthing, Stirling PDF, AnythingLLM and Nextcloud. Each one was installed and tested on our Proxmox box on 2026-11-28, and each has its own step-by-step guide.",
+    "Tailscale puts your phone, laptop and homelab on one private WireGuard network, so you can reach everything from anywhere without opening a port. The tailscaled process used about 40 MB of RAM in a fresh LXC and about 53 MB on the Proxmox host, which also works as a subnet router for the whole LAN.",
+    "Syncthing keeps folders in sync between your own devices, with no cloud in the middle. The main process used about 40 MB of RAM idle and about 75 MB after a 1 GB file, which took 57 seconds on one core of an old AMD Athlon.",
+    "Stirling PDF is a PDF toolbox with more than 50 tools, including OCR, that runs in your browser while the files stay on your server. It is the heaviest of the five: about 811 MB of RAM after start and 1.34 GB after an OCR job, so plan 2 GB for the container.",
+    "AnythingLLM lets you chat with your own documents using a local model. It used 300 to 500 MB of RAM next to our Ollama container, which runs the model on the GPU. Nextcloud runs as All-in-One in a Proxmox VM rather than an LXC; its seven containers used about 0.9 GB of RAM after the first login and an upload, and we reach it through Tailscale Serve.",
+    "Two more additions: a guide that shows our whole self-hosted AI stack on one RTX 3090, with an infographic of what runs where, and a Privacy page that explains exactly what the newsletter form stores."
+  ],
+  "apps": [
+    "tailscale",
+    "syncthing",
+    "stirling-pdf",
+    "anythingllm",
+    "nextcloud"
+  ]
+}
