@@ -77,6 +77,12 @@ export default async function LocaleLayout({
           {children}
           <Footer locale={locale} />
         </NextIntlClientProvider>
+        {/* Cloudflare Web Analytics (cookieless) */}
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "ddb894acf2814daf9f1bfb18a7f6c535"}'
+        />
       </body>
     </html>
   );

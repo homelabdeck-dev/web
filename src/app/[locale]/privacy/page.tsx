@@ -5,8 +5,8 @@ import type { Metadata } from "next";
 
 const TITLE = "Privacy policy";
 const DESC =
-  "What HomelabDeck collects (only your email, if you subscribe), why, where it is stored and how to get it deleted. No analytics, no ads, no tracking cookies.";
-const UPDATED = "2026-11-29";
+  "What HomelabDeck collects (only your email, if you subscribe), why, where it is stored and how to get it deleted. Cookieless visit statistics only, no ads, no tracking cookies.";
+const UPDATED = "2026-12-06";
 const CONTACT = "news@homelabdeck.dev";
 
 export async function generateMetadata({
@@ -70,7 +70,12 @@ export default async function PrivacyPage({
             </li>
           </ul>
           <p className={p}>
-            We do not use analytics or advertising scripts, and we set no tracking cookies. The
+            <strong>Visit statistics:</strong> we use Cloudflare Web Analytics to count visits,
+            pages, referrers and countries in aggregate. It sets no cookies, does not track you
+            across sites and does not store your IP address.
+          </p>
+          <p className={p}>
+            We do not use advertising scripts, and we set no tracking cookies. The
             light or dark theme you pick is saved in your own browser (local storage) and never sent
             to us.
           </p>
