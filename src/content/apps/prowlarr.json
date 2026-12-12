@@ -62,5 +62,7 @@
     "sonarr",
     "radarr",
     "jellyfin"
-  ]
+  ],
+  "seoTitleEn": "Prowlarr in Docker: indexer manager for Sonarr and Radarr (port 9696) — HomelabDeck",
+  "seoDescriptionEn": "Prowlarr with Docker Compose: port 9696, add indexers once and sync them to Sonarr and Radarr, FlareSolverr for browser checks. From our tested Proxmox LXC media stack."
 }

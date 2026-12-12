@@ -71,5 +71,7 @@
     "Месечните версии понякога носят несъвместими промени. Чети бележките към версията и прави бекъп преди обновяване.",
     "За отдалечен достъп използвай VPN, reverse proxy с HTTPS или платения облак Nabu Casa, а не отворен порт."
   ],
-  "relatedApps": ["n8n", "uptime-kuma", "grafana"]
+  "relatedApps": ["n8n", "uptime-kuma", "grafana"],
+  "seoTitleEn": "Home Assistant in Docker vs HA OS on Proxmox: what to pick — HomelabDeck",
+  "seoDescriptionEn": "Home Assistant Container vs Home Assistant OS in a Proxmox VM: add-ons, Zigbee/Z-Wave stick passthrough, host networking, backups before monthly updates. Docker Compose included."
 }

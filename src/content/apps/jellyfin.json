@@ -71,5 +71,7 @@
     "Някои приложения за телевизори са по-малко изпипани от тези на Plex, затова тествай клиентите, които ползва домакинството, преди да преминеш напълно.",
     "За стрийминг отвън използвай reverse proxy с HTTPS или VPN и мисли за скоростта на качване на интернета си."
   ],
-  "relatedApps": ["sonarr", "radarr", "audiobookshelf", "immich", "nginx-proxy-manager"]
+  "relatedApps": ["sonarr", "radarr", "audiobookshelf", "immich", "nginx-proxy-manager"],
+  "seoTitleEn": "Jellyfin in a Proxmox LXC with Docker: free media server setup — HomelabDeck",
+  "seoDescriptionEn": "Jellyfin with Docker Compose (port 8096) in a Proxmox LXC, next to Sonarr and Radarr. What played well in our test (direct play, ~2% CPU) and when transcoding hurts."
 }

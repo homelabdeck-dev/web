@@ -63,5 +63,7 @@
     "sonarr",
     "prowlarr",
     "jellyfin"
-  ]
+  ],
+  "seoTitleEn": "Radarr in Docker on Proxmox: movie library manager (port 7878) — HomelabDeck",
+  "seoDescriptionEn": "Radarr with Docker Compose in a Proxmox LXC: port 7878, quality profiles, one /data path for hardlinks, Prowlarr and qBittorrent by service name. Tested stack."
 }

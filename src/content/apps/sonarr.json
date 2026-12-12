@@ -63,5 +63,7 @@
     "radarr",
     "prowlarr",
     "jellyfin"
-  ]
+  ],
+  "seoTitleEn": "Sonarr in Docker on Proxmox: TV series manager setup (port 8989) — HomelabDeck",
+  "seoDescriptionEn": "Sonarr with Docker Compose in a Proxmox LXC: port 8989, one /data path for hardlinks, Prowlarr and qBittorrent by service name, Jellyfin library. Tested stack."
 }
