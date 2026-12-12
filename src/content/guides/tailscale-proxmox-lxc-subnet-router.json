@@ -1,9 +1,9 @@
 {
   "slug": "tailscale-proxmox-lxc-subnet-router",
   "date": "2026-11-28",
-  "titleEn": "Tailscale on Proxmox: LXC containers, a subnet router and HTTPS with Serve",
+  "titleEn": "How to install Tailscale on Proxmox: LXC container, subnet router and HTTPS",
   "titleBg": "Tailscale on Proxmox: LXC containers, a subnet router and HTTPS with Serve",
-  "descriptionEn": "Reach your Proxmox homelab from anywhere without opening ports: Tailscale in an unprivileged LXC (the two TUN lines and the error without them), the host as a subnet router, HTTPS with Serve, userspace mode and measured RAM.",
+  "descriptionEn": "Install Tailscale on Proxmox and reach your homelab from anywhere without opening ports: Tailscale in an unprivileged LXC (the two TUN lines and the error without them), the host as a subnet router, HTTPS with Serve, userspace mode and measured RAM.",
   "descriptionBg": "Reach your Proxmox homelab from anywhere without opening ports: Tailscale in an unprivileged LXC (the two TUN lines and the error without them), the host as a subnet router, HTTPS with Serve, userspace mode and measured RAM.",
   "image": "/og/tailscale-proxmox-lxc-subnet-router.jpg",
   "introEn": [
