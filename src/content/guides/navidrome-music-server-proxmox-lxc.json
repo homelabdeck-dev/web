@@ -130,11 +130,13 @@
       "en": [
         "In a Subsonic-compatible app, enter the server address, your username and password. The Subsonic API signs each request with a token: an MD5 of your password plus a random salt, so the password itself is not sent with every call.",
         "We checked the API with curl: ping answered with status ok, server version 0.65.0 and openSubsonic true; getAlbumList2 returned our album with 6 songs; search3 found a track by title; stream returned the original MP3 byte for byte.",
+        "On 2026-12-19 we connected Symfonium on an Android phone: add a media provider of type Subsonic / OpenSubsonic, server address http://192.168.1.73:4533 (http, the port, nothing after it), then username and password. It connected at once, showed the album and played the tracks. Symfonium is a paid app with a trial; free Subsonic apps exist too, but we have not tested them.",
         "Every client shows up on the Players page in the web UI, where you can force a transcoding format or a maximum bit rate per player."
       ],
       "bg": [
         "In a Subsonic-compatible app, enter the server address, your username and password. The Subsonic API signs each request with a token: an MD5 of your password plus a random salt, so the password itself is not sent with every call.",
         "We checked the API with curl: ping answered with status ok, server version 0.65.0 and openSubsonic true; getAlbumList2 returned our album with 6 songs; search3 found a track by title; stream returned the original MP3 byte for byte.",
+        "On 2026-12-19 we connected Symfonium on an Android phone: add a media provider of type Subsonic / OpenSubsonic, server address http://192.168.1.73:4533 (http, the port, nothing after it), then username and password. It connected at once, showed the album and played the tracks. Symfonium is a paid app with a trial; free Subsonic apps exist too, but we have not tested them.",
         "Every client shows up on the Players page in the web UI, where you can force a transcoding format or a maximum bit rate per player."
       ]
     },
@@ -222,15 +224,15 @@
         "Tags are everything. Navidrome groups by the album and artist tags, not by folder names. Our demo files all carry the album tag Royalty Free, so they became one album, even though they came from different years.",
         "Give the music folder to the navidrome user (chown -R), as we did before the first start. Files added later by root or by another program need the same, or at least read permission for that user.",
         "For a big existing library, mount it into the container instead of copying it. In an unprivileged LXC that means a Proxmox mount point plus matching user IDs; we have not tested that yet with Navidrome.",
-        "For listening outside the house, use Tailscale (see our Tailscale guide) or a reverse proxy with HTTPS. Do not forward port 4533 on your router.",
-        "We tested the web player and the Subsonic API with curl. We have not yet tested specific phone apps, so we do not recommend one here."
+        "For listening outside the house, use Tailscale (see our Tailscale guide) or a reverse proxy with HTTPS. Do not forward port 4533 on your router. Over Tailscale the plain http address is fine, because the tunnel itself is encrypted; apps such as Symfonium may still warn about http.",
+        "We tested the web player, the Subsonic API with curl and the Symfonium app on Android. Other phone apps are untested by us."
       ],
       "bg": [
         "Tags are everything. Navidrome groups by the album and artist tags, not by folder names. Our demo files all carry the album tag Royalty Free, so they became one album, even though they came from different years.",
         "Give the music folder to the navidrome user (chown -R), as we did before the first start. Files added later by root or by another program need the same, or at least read permission for that user.",
         "For a big existing library, mount it into the container instead of copying it. In an unprivileged LXC that means a Proxmox mount point plus matching user IDs; we have not tested that yet with Navidrome.",
-        "For listening outside the house, use Tailscale (see our Tailscale guide) or a reverse proxy with HTTPS. Do not forward port 4533 on your router.",
-        "We tested the web player and the Subsonic API with curl. We have not yet tested specific phone apps, so we do not recommend one here."
+        "For listening outside the house, use Tailscale (see our Tailscale guide) or a reverse proxy with HTTPS. Do not forward port 4533 on your router. Over Tailscale the plain http address is fine, because the tunnel itself is encrypted; apps such as Symfonium may still warn about http.",
+        "We tested the web player, the Subsonic API with curl and the Symfonium app on Android. Other phone apps are untested by us."
       ]
     }
   ],
