@@ -155,3 +155,23 @@ export async function sendDueIssues(issues: Issue[], today: string) {
   }
   return log;
 }
+
+/**
+ * Short note to the site owner when someone confirms or joins a waitlist.
+ * Carries only the event and the counts, never the subscriber's address.
+ * Never throws: a failed note must not break the subscriber's flow.
+ */
+export async function notifyOwner(db: Redis, event: string) {
+  try {
+    const [subs, waitlist] = await Promise.all([db.scard("subscribers"), db.scard(waitKey("ai-pack"))]);
+    const text = `${event}\n\nNewsletter subscribers: ${subs}\nAI Pack waitlist (confirmed): ${waitlist}\n\nCounts include the owner's own test addresses.`;
+    await sendMail({
+      to: process.env.OWNER_NOTIFY_EMAIL ?? "news@homelabdeck.dev",
+      subject: `HomelabDeck: ${event}`,
+      text,
+      html: `<pre style="font-family:Inter,Arial,sans-serif;white-space:pre-wrap">${text}</pre>`,
+    });
+  } catch (e) {
+    console.error(`notifyOwner failed: ${e instanceof Error ? e.message : e}`);
+  }
+}

@@ -1,4 +1,4 @@
-import { confirmMail, getJson, INTERESTS, newToken, redis, sendMail, subKey, tokKey, waitKey, waitlistMail, type Interest, type Subscriber } from "@/lib/newsletter";
+import { confirmMail, getJson, INTERESTS, newToken, notifyOwner, redis, sendMail, subKey, tokKey, waitKey, waitlistMail, type Interest, type Subscriber } from "@/lib/newsletter";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -41,6 +41,7 @@ export async function POST(request: Request) {
     // sadd returns 1 only the first time, so a repeat submit does not mail again
     const added = interest ? await db.sadd(waitKey(interest), email) : 0;
     if (added) await sendMail({ to: email, ...waitlistMail(existing.token) }).catch(() => {});
+    if (added) await notifyOwner(db, `existing subscriber joined the ${interest} waitlist`);
     console.log(`subscribe: already confirmed (interest ${interest ?? "-"}, waitlist mail ${added ? "sent" : "not sent"})`);
     return Response.json({ ok: true });
   }
