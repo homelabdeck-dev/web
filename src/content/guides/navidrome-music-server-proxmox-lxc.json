@@ -1,0 +1,243 @@
+{
+  "slug": "navidrome-music-server-proxmox-lxc",
+  "date": "2026-12-19",
+  "titleEn": "Navidrome on Proxmox: your own Spotify for your music files, in a tiny LXC",
+  "descriptionEn": "Install Navidrome on Proxmox in a 512 MB LXC from the official .deb: first admin user, Subsonic API check with curl, transcoding speed on an old CPU, automatic pickup of new files, and measured RAM (66-72 MB).",
+  "image": "/og/navidrome-music-server-proxmox-lxc.jpg",
+  "introEn": [
+    "Navidrome turns a folder of music files into your own streaming service: a web player in the browser, and the Subsonic API, which dozens of phone and desktop apps already speak. We installed it on 2026-12-19 in a permanent LXC container on our Proxmox box, an old AMD Athlon with 15 GB of RAM, and it stays there as our music server.",
+    "Every command below was run on that day. The demo library is seven tracks by Kevin MacLeod (incompetech.com, licensed under Creative Commons BY 4.0), so the screenshots show real, legal music. The numbers are our own measurements."
+  ],
+  "rows": [],
+  "apps": [
+    "navidrome"
+  ],
+  "sections": [
+    {
+      "kind": "text",
+      "headingEn": "How it works, in one minute",
+      "headingBg": "How it works, in one minute",
+      "en": [
+        "Navidrome scans a music folder, reads the tags inside each file (artist, album, year, genre, cover art) and stores them in a built-in SQLite database. You never import anything by hand; files in the folder are the library.",
+        "You listen in the web UI on port 4533, or in any app that speaks the Subsonic API. When a client asks for a smaller stream, Navidrome runs ffmpeg and converts the file on the fly, for example to Opus at 128 kbit/s for mobile data. The original files are never changed."
+      ],
+      "bg": [
+        "Navidrome scans a music folder, reads the tags inside each file (artist, album, year, genre, cover art) and stores them in a built-in SQLite database. You never import anything by hand; files in the folder are the library.",
+        "You listen in the web UI on port 4533, or in any app that speaks the Subsonic API. When a client asks for a smaller stream, Navidrome runs ffmpeg and converts the file on the fly, for example to Opus at 128 kbit/s for mobile data. The original files are never changed."
+      ]
+    },
+    {
+      "kind": "steps",
+      "headingEn": "Step 1: a small container",
+      "headingBg": "Step 1: a small container",
+      "en": [
+        "Navidrome is a single Go program, so the container can be tiny. Ours: 1 core, 512 MB of RAM, 256 MB of swap, an 8 GB disk, Debian 13 template, unprivileged, a fixed IP, and start on boot.",
+        "Size the disk for your music, or keep the music elsewhere and mount it in (see the notes at the end). 8 GB is enough for the program, ffmpeg and a small library."
+      ],
+      "bg": [
+        "Navidrome is a single Go program, so the container can be tiny. Ours: 1 core, 512 MB of RAM, 256 MB of swap, an 8 GB disk, Debian 13 template, unprivileged, a fixed IP, and start on boot.",
+        "Size the disk for your music, or keep the music elsewhere and mount it in (see the notes at the end). 8 GB is enough for the program, ffmpeg and a small library."
+      ]
+    },
+    {
+      "kind": "code",
+      "headingEn": "On the Proxmox host",
+      "headingBg": "On the Proxmox host",
+      "en": [
+        "pct create 130 local:vztmpl/debian-13-standard_13.6-1_amd64.tar.zst \\",
+        "  --hostname navidrome --cores 1 --memory 512 --swap 256 \\",
+        "  --rootfs local-lvm:8 --unprivileged 1 --features nesting=1 \\",
+        "  --net0 name=eth0,bridge=vmbr0,ip=192.168.1.73/24,gw=192.168.1.1 \\",
+        "  --onboot 1",
+        "pct start 130",
+        "pct enter 130"
+      ],
+      "bg": [
+        "pct create 130 local:vztmpl/debian-13-standard_13.6-1_amd64.tar.zst \\",
+        "  --hostname navidrome --cores 1 --memory 512 --swap 256 \\",
+        "  --rootfs local-lvm:8 --unprivileged 1 --features nesting=1 \\",
+        "  --net0 name=eth0,bridge=vmbr0,ip=192.168.1.73/24,gw=192.168.1.1 \\",
+        "  --onboot 1",
+        "pct start 130",
+        "pct enter 130"
+      ]
+    },
+    {
+      "kind": "steps",
+      "headingEn": "Step 2: install ffmpeg and the official .deb",
+      "headingBg": "Step 2: install ffmpeg and the official .deb",
+      "en": [
+        "ffmpeg is needed for transcoding. Navidrome publishes a .deb package with every release on GitHub; it creates a navidrome system user, a systemd service, the config file /etc/navidrome/navidrome.toml, the data folder /var/lib/navidrome and the music folder /opt/navidrome/music.",
+        "The package installs the service but does not start it. Put some music into the folder first, then start it. The first scan of our 6 files took 0.65 seconds."
+      ],
+      "bg": [
+        "ffmpeg is needed for transcoding. Navidrome publishes a .deb package with every release on GitHub; it creates a navidrome system user, a systemd service, the config file /etc/navidrome/navidrome.toml, the data folder /var/lib/navidrome and the music folder /opt/navidrome/music.",
+        "The package installs the service but does not start it. Put some music into the folder first, then start it. The first scan of our 6 files took 0.65 seconds."
+      ]
+    },
+    {
+      "kind": "code",
+      "headingEn": "Inside the container (Navidrome 0.65.0)",
+      "headingBg": "Inside the container (Navidrome 0.65.0)",
+      "en": [
+        "apt-get update && apt-get install -y curl ca-certificates ffmpeg",
+        "cd /tmp",
+        "curl -LO https://github.com/navidrome/navidrome/releases/download/v0.65.0/navidrome_0.65.0_linux_amd64.deb",
+        "apt-get install -y ./navidrome_0.65.0_linux_amd64.deb",
+        "",
+        "cat /etc/navidrome/navidrome.toml",
+        "# DataFolder = \"/var/lib/navidrome\"",
+        "# MusicFolder = \"/opt/navidrome/music\"",
+        "",
+        "# copy music in (one folder per artist or album is fine), then:",
+        "chown -R navidrome:navidrome /opt/navidrome/music",
+        "systemctl start navidrome",
+        "journalctl -u navidrome | grep -i scan    # tracksImported=6"
+      ],
+      "bg": [
+        "apt-get update && apt-get install -y curl ca-certificates ffmpeg",
+        "cd /tmp",
+        "curl -LO https://github.com/navidrome/navidrome/releases/download/v0.65.0/navidrome_0.65.0_linux_amd64.deb",
+        "apt-get install -y ./navidrome_0.65.0_linux_amd64.deb",
+        "",
+        "cat /etc/navidrome/navidrome.toml",
+        "# DataFolder = \"/var/lib/navidrome\"",
+        "# MusicFolder = \"/opt/navidrome/music\"",
+        "",
+        "# copy music in (one folder per artist or album is fine), then:",
+        "chown -R navidrome:navidrome /opt/navidrome/music",
+        "systemctl start navidrome",
+        "journalctl -u navidrome | grep -i scan    # tracksImported=6"
+      ]
+    },
+    {
+      "kind": "steps",
+      "headingEn": "Step 3: create the admin user right away",
+      "headingBg": "Step 3: create the admin user right away",
+      "en": [
+        "Open http://<container-ip>:4533. The first visit asks for a username and password and makes that account the admin. Until you do this, anyone on your network could claim it, so do it immediately after the service starts.",
+        "Inside the web UI you can add more users (each with their own favourites, ratings and playlists), build playlists, share an album with a link, and see which players have connected."
+      ],
+      "bg": [
+        "Open http://<container-ip>:4533. The first visit asks for a username and password and makes that account the admin. Until you do this, anyone on your network could claim it, so do it immediately after the service starts.",
+        "Inside the web UI you can add more users (each with their own favourites, ratings and playlists), build playlists, share an album with a link, and see which players have connected."
+      ]
+    },
+    {
+      "kind": "steps",
+      "headingEn": "Step 4: connect a Subsonic client, and test it from the command line",
+      "headingBg": "Step 4: connect a Subsonic client, and test it from the command line",
+      "en": [
+        "In a Subsonic-compatible app, enter the server address, your username and password. The Subsonic API signs each request with a token: an MD5 of your password plus a random salt, so the password itself is not sent with every call.",
+        "We checked the API with curl: ping answered with status ok, server version 0.65.0 and openSubsonic true; getAlbumList2 returned our album with 6 songs; search3 found a track by title; stream returned the original MP3 byte for byte.",
+        "Every client shows up on the Players page in the web UI, where you can force a transcoding format or a maximum bit rate per player."
+      ],
+      "bg": [
+        "In a Subsonic-compatible app, enter the server address, your username and password. The Subsonic API signs each request with a token: an MD5 of your password plus a random salt, so the password itself is not sent with every call.",
+        "We checked the API with curl: ping answered with status ok, server version 0.65.0 and openSubsonic true; getAlbumList2 returned our album with 6 songs; search3 found a track by title; stream returned the original MP3 byte for byte.",
+        "Every client shows up on the Players page in the web UI, where you can force a transcoding format or a maximum bit rate per player."
+      ]
+    },
+    {
+      "kind": "code",
+      "headingEn": "Subsonic API check with curl",
+      "headingBg": "Subsonic API check with curl",
+      "en": [
+        "U=admin; P='your-password'; S=$(openssl rand -hex 6)",
+        "T=$(printf '%s' \"$P$S\" | md5sum | cut -d' ' -f1)",
+        "A=\"u=$U&t=$T&s=$S&v=1.16.1&c=curltest&f=json\"",
+        "B=http://192.168.1.73:4533/rest",
+        "",
+        "curl -s \"$B/ping?$A\"",
+        "curl -s \"$B/getAlbumList2?type=alphabeticalByName&$A\"",
+        "curl -s \"$B/search3?query=Wallpaper&$A\"",
+        "",
+        "# a smaller stream for mobile data (Navidrome runs ffmpeg):",
+        "curl -s -o test.opus \"$B/stream?id=<song-id>&format=opus&maxBitRate=128&$A\""
+      ],
+      "bg": [
+        "U=admin; P='your-password'; S=$(openssl rand -hex 6)",
+        "T=$(printf '%s' \"$P$S\" | md5sum | cut -d' ' -f1)",
+        "A=\"u=$U&t=$T&s=$S&v=1.16.1&c=curltest&f=json\"",
+        "B=http://192.168.1.73:4533/rest",
+        "",
+        "curl -s \"$B/ping?$A\"",
+        "curl -s \"$B/getAlbumList2?type=alphabeticalByName&$A\"",
+        "curl -s \"$B/search3?query=Wallpaper&$A\"",
+        "",
+        "# a smaller stream for mobile data (Navidrome runs ffmpeg):",
+        "curl -s -o test.opus \"$B/stream?id=<song-id>&format=opus&maxBitRate=128&$A\""
+      ]
+    },
+    {
+      "kind": "steps",
+      "headingEn": "Step 5: transcoding on an old CPU",
+      "headingBg": "Step 5: transcoding on an old CPU",
+      "en": [
+        "We streamed the same 3:40 MP3 (320 kbit/s, 8.8 MB) three ways. Original: 0.02 seconds over the LAN. Opus 128k: 5.1 seconds for the whole file (4.1 MB). MP3 128k: 8.5 seconds (3.5 MB).",
+        "ffmpeg used one full core and about 52 MB of RAM while it ran. That is 25 to 43 times faster than real time, so playback starts at once and a few people can listen at the same time even on this old Athlon. Navidrome sends the converted audio as ffmpeg produces it, so a client does not wait for the whole file."
+      ],
+      "bg": [
+        "We streamed the same 3:40 MP3 (320 kbit/s, 8.8 MB) three ways. Original: 0.02 seconds over the LAN. Opus 128k: 5.1 seconds for the whole file (4.1 MB). MP3 128k: 8.5 seconds (3.5 MB).",
+        "ffmpeg used one full core and about 52 MB of RAM while it ran. That is 25 to 43 times faster than real time, so playback starts at once and a few people can listen at the same time even on this old Athlon. Navidrome sends the converted audio as ffmpeg produces it, so a client does not wait for the whole file."
+      ]
+    },
+    {
+      "kind": "steps",
+      "headingEn": "Step 6: new music appears by itself",
+      "headingBg": "Step 6: new music appears by itself",
+      "en": [
+        "Navidrome watches the music folder. We downloaded an eighth file into it; about 5 seconds after the download finished, the log showed a selective scan of that one folder (57 ms) and the track was in the library. There was no need to press scan or restart anything.",
+        "That makes it a good partner for Syncthing: sync a music folder from a desktop into the container, and new albums show up in Navidrome on their own."
+      ],
+      "bg": [
+        "Navidrome watches the music folder. We downloaded an eighth file into it; about 5 seconds after the download finished, the log showed a selective scan of that one folder (57 ms) and the track was in the library. There was no need to press scan or restart anything.",
+        "That makes it a good partner for Syncthing: sync a music folder from a desktop into the container, and new albums show up in Navidrome on their own."
+      ]
+    },
+    {
+      "kind": "list",
+      "headingEn": "What we measured (2026-12-19, Navidrome 0.65.0)",
+      "headingBg": "What we measured (2026-12-19, Navidrome 0.65.0)",
+      "en": [
+        "navidrome process: 66 MB of RAM after the first scan, 72 MB after streaming and a rescan. Whole container: 83 MB used of 512 MB.",
+        "Scan: 6 MP3 files in 0.65 seconds; a single new file in 57 ms.",
+        "Transcoding a 3:40 track: Opus 128k in 5.1 s, MP3 128k in 8.5 s, ffmpeg about 52 MB of RAM and one core.",
+        "Disk: 1.7 GB for the container with ffmpeg; the database and cache folder was 13 MB; the .deb itself is 26 MB.",
+        "Service runs as the unprivileged navidrome user and listens on port 4533."
+      ],
+      "bg": [
+        "navidrome process: 66 MB of RAM after the first scan, 72 MB after streaming and a rescan. Whole container: 83 MB used of 512 MB.",
+        "Scan: 6 MP3 files in 0.65 seconds; a single new file in 57 ms.",
+        "Transcoding a 3:40 track: Opus 128k in 5.1 s, MP3 128k in 8.5 s, ffmpeg about 52 MB of RAM and one core.",
+        "Disk: 1.7 GB for the container with ffmpeg; the database and cache folder was 13 MB; the .deb itself is 26 MB.",
+        "Service runs as the unprivileged navidrome user and listens on port 4533."
+      ]
+    },
+    {
+      "kind": "list",
+      "headingEn": "Things to know",
+      "headingBg": "Things to know",
+      "en": [
+        "Tags are everything. Navidrome groups by the album and artist tags, not by folder names. Our demo files all carry the album tag Royalty Free, so they became one album, even though they came from different years.",
+        "Give the music folder to the navidrome user (chown -R), as we did before the first start. Files added later by root or by another program need the same, or at least read permission for that user.",
+        "For a big existing library, mount it into the container instead of copying it. In an unprivileged LXC that means a Proxmox mount point plus matching user IDs; we have not tested that yet with Navidrome.",
+        "For listening outside the house, use Tailscale (see our Tailscale guide) or a reverse proxy with HTTPS. Do not forward port 4533 on your router.",
+        "We tested the web player and the Subsonic API with curl. We have not yet tested specific phone apps, so we do not recommend one here."
+      ],
+      "bg": [
+        "Tags are everything. Navidrome groups by the album and artist tags, not by folder names. Our demo files all carry the album tag Royalty Free, so they became one album, even though they came from different years.",
+        "Give the music folder to the navidrome user (chown -R), as we did before the first start. Files added later by root or by another program need the same, or at least read permission for that user.",
+        "For a big existing library, mount it into the container instead of copying it. In an unprivileged LXC that means a Proxmox mount point plus matching user IDs; we have not tested that yet with Navidrome.",
+        "For listening outside the house, use Tailscale (see our Tailscale guide) or a reverse proxy with HTTPS. Do not forward port 4533 on your router.",
+        "We tested the web player and the Subsonic API with curl. We have not yet tested specific phone apps, so we do not recommend one here."
+      ]
+    }
+  ],
+  "introBg": [
+    "Navidrome turns a folder of music files into your own streaming service: a web player in the browser, and the Subsonic API, which dozens of phone and desktop apps already speak. We installed it on 2026-12-19 in a permanent LXC container on our Proxmox box, an old AMD Athlon with 15 GB of RAM, and it stays there as our music server.",
+    "Every command below was run on that day. The demo library is seven tracks by Kevin MacLeod (incompetech.com, licensed under Creative Commons BY 4.0), so the screenshots show real, legal music. The numbers are our own measurements."
+  ],
+  "titleBg": "Navidrome on Proxmox: your own Spotify for your music files, in a tiny LXC",
+  "descriptionBg": "Install Navidrome on Proxmox in a 512 MB LXC from the official .deb: first admin user, Subsonic API check with curl, transcoding speed on an old CPU, automatic pickup of new files, and measured RAM (66-72 MB)."
+}

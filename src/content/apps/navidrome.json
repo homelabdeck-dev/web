@@ -1,0 +1,91 @@
+{
+  "name": "Navidrome",
+  "slug": "navidrome",
+  "icon": "navidrome.svg",
+  "category": "media",
+  "license": "GPL-3.0",
+  "officialRepoUrl": "https://github.com/navidrome/navidrome",
+  "officialWebsiteUrl": "https://www.navidrome.org",
+  "githubStars": 25421,
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "compatibility": {
+    "architectures": [
+      "amd64",
+      "arm64"
+    ],
+    "database": {
+      "kind": "SQLite",
+      "label": "Built-in SQLite database in the data folder (/var/lib/navidrome); no external database"
+    },
+    "resourceFootprint": {
+      "ramMb": 128,
+      "cpuCores": 1,
+      "notes": "Measured in a Proxmox LXC container (1 core, 512 MB, Debian 13, Navidrome 0.65.0 from the official .deb): the navidrome process used 66 to 72 MB of RAM and the whole container 83 MB. Scanning 6 MP3 files took 0.65 seconds; a new file was picked up by the folder watcher about 5 seconds after it landed. Transcoding a 3:40 MP3 with ffmpeg took 5.1 seconds to Opus 128k and 8.5 seconds to MP3 128k on one core of an old AMD Athlon, with ffmpeg at about 52 MB of RAM. The container with ffmpeg installed used 1.7 GB of disk.",
+      "notesBg": "Measured in a Proxmox LXC container (1 core, 512 MB, Debian 13, Navidrome 0.65.0 from the official .deb): the navidrome process used 66 to 72 MB of RAM and the whole container 83 MB. Scanning 6 MP3 files took 0.65 seconds; a new file was picked up by the folder watcher about 5 seconds after it landed. Transcoding a 3:40 MP3 with ffmpeg took 5.1 seconds to Opus 128k and 8.5 seconds to MP3 128k on one core of an old AMD Athlon, with ffmpeg at about 52 MB of RAM. The container with ffmpeg installed used 1.7 GB of disk."
+    }
+  },
+  "screenshots": [
+    {
+      "label": "Album",
+      "filename": "album.webp",
+      "altEn": "Navidrome album page for a Kevin MacLeod album with 6 songs, genre tags, play, shuffle, share and download buttons, and the track list with MP3 quality badges",
+      "altBg": "Navidrome album page for a Kevin MacLeod album with 6 songs, genre tags, play, shuffle, share and download buttons, and the track list with MP3 quality badges"
+    },
+    {
+      "label": "Playing",
+      "filename": "songs-playing.webp",
+      "altEn": "Navidrome Songs view with six tracks and the built-in web player at the bottom playing Investigations by Kevin MacLeod",
+      "altBg": "Navidrome Songs view with six tracks and the built-in web player at the bottom playing Investigations by Kevin MacLeod"
+    },
+    {
+      "label": "Players",
+      "filename": "players.webp",
+      "altEn": "Navidrome Players page listing the web UI and a Subsonic API client, with columns for transcoding, max bit rate and last seen",
+      "altBg": "Navidrome Players page listing the web UI and a Subsonic API client, with columns for transcoding, max bit rate and last seen"
+    }
+  ],
+  "dockerComposeSnippet": "# Official image. We installed Navidrome natively from the .deb in our LXC,\n# so this Docker variant is untested by us.\n# Web UI on http://<host>:4533 - the first visit creates the admin user.\nservices:\n  navidrome:\n    image: deluan/navidrome:latest\n    container_name: navidrome\n    restart: unless-stopped\n    user: 1000:1000\n    ports:\n      - \"4533:4533\"\n    volumes:\n      - ./data:/data\n      - /path/to/music:/music:ro\n",
+  "alternativeTo": [
+    "Spotify",
+    "Apple Music",
+    "YouTube Music",
+    "Plex for music"
+  ],
+  "descriptionEn": "Navidrome streams your own music collection to a browser or a phone, like a private Spotify for the files you already have. It reads the tags of your MP3, FLAC, Opus and other files, builds albums and artists from them, and plays them in a clean web player. It speaks the Subsonic API, so dozens of existing mobile and desktop apps can connect to it, and it can convert files on the fly with ffmpeg to save mobile data. It is a single small program with a built-in database and runs comfortably on very old hardware.",
+  "taglineEn": "Your own music streaming server, with apps for every phone.",
+  "seoTitleEn": "Navidrome on Proxmox LXC: self-hosted music server, measured RAM and transcoding — HomelabDeck",
+  "seoDescriptionEn": "Navidrome 0.65 in a Proxmox LXC from the official .deb: Subsonic API test, transcoding speed on an old CPU, folder watcher, and real RAM use (66-72 MB).",
+  "useCasesEn": [
+    "Stream your ripped CDs and purchased downloads to your phone instead of paying for a streaming subscription.",
+    "Give each family member their own login, favourites and playlists over one shared library.",
+    "Listen in the car or on mobile data with a Subsonic app that asks the server for smaller Opus or MP3 streams.",
+    "Fill the music folder with Syncthing from a desktop, and Navidrome picks up new albums by itself."
+  ],
+  "caveatsEn": [
+    "Navidrome only plays what the tags say. Badly tagged files show up as Unknown Artist or split albums; fix tags first, for example with MusicBrainz Picard.",
+    "It does not download or buy music. It plays files you already have.",
+    "The first visit to the web UI creates the admin account. Do that right after installing, before anyone else on the network finds the page.",
+    "Transcoding runs ffmpeg on the CPU: on one old core a song converts about 25 to 40 times faster than real time, fine for a few listeners, not for many at once.",
+    "Do not expose it to the internet without HTTPS. Use Tailscale or a reverse proxy with TLS."
+  ],
+  "relatedApps": [
+    "jellyfin",
+    "syncthing",
+    "tailscale"
+  ],
+  "descriptionBg": "Navidrome streams your own music collection to a browser or a phone, like a private Spotify for the files you already have. It reads the tags of your MP3, FLAC, Opus and other files, builds albums and artists from them, and plays them in a clean web player. It speaks the Subsonic API, so dozens of existing mobile and desktop apps can connect to it, and it can convert files on the fly with ffmpeg to save mobile data. It is a single small program with a built-in database and runs comfortably on very old hardware.",
+  "taglineBg": "Your own music streaming server, with apps for every phone.",
+  "useCasesBg": [
+    "Stream your ripped CDs and purchased downloads to your phone instead of paying for a streaming subscription.",
+    "Give each family member their own login, favourites and playlists over one shared library.",
+    "Listen in the car or on mobile data with a Subsonic app that asks the server for smaller Opus or MP3 streams.",
+    "Fill the music folder with Syncthing from a desktop, and Navidrome picks up new albums by itself."
+  ],
+  "caveatsBg": [
+    "Navidrome only plays what the tags say. Badly tagged files show up as Unknown Artist or split albums; fix tags first, for example with MusicBrainz Picard.",
+    "It does not download or buy music. It plays files you already have.",
+    "The first visit to the web UI creates the admin account. Do that right after installing, before anyone else on the network finds the page.",
+    "Transcoding runs ffmpeg on the CPU: on one old core a song converts about 25 to 40 times faster than real time, fine for a few listeners, not for many at once.",
+    "Do not expose it to the internet without HTTPS. Use Tailscale or a reverse proxy with TLS."
+  ]
+}
