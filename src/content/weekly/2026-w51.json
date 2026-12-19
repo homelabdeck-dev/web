@@ -1,0 +1,27 @@
+{
+  "slug": "2026-w51",
+  "date": "2026-12-19",
+  "titleEn": "Week 51: Vaultwarden on a free cloud VM, apps by name, and a YouTube channel",
+  "titleBg": "Week 51: Vaultwarden on a free cloud VM, apps by name, and a YouTube channel",
+  "summaryEn": "A new tested guide puts Vaultwarden on an Oracle Always Free VM behind a Cloudflare Tunnel, including a backup mistake and its fix. Plus: open your arr apps by name, clearer app pages, and our new YouTube channel.",
+  "summaryBg": "A new tested guide puts Vaultwarden on an Oracle Always Free VM behind a Cloudflare Tunnel, including a backup mistake and its fix. Plus: open your arr apps by name, clearer app pages, and our new YouTube channel.",
+  "bodyEn": [
+    "The directory now has 34 apps and 19 guides. The new guide moves a password manager out of the homelab: Vaultwarden on an Oracle Cloud Always Free VM with 1 GB of RAM, reachable over HTTPS through a Cloudflare Tunnel, with no open web port and no home IP involved. We set it up on 2026-12-14 and measured it on 2026-12-19: the Vaultwarden container used 51 MB of RAM, cloudflared about 23 MB, and 502 vault items took 4.8 MB on disk.",
+    "The same guide shows a mistake we made. Our first daily backup job was scheduled for 03:30 on a homelab container, but the homelab is switched off at night, so for five days there was only the very first backup. The job now runs hourly and makes at most one backup per day, and we checked that the archive opens with all items intact.",
+    "The Jellyfin, Sonarr and Radarr guide has a new optional section: open the apps by name, such as sonarr.home.arpa, instead of an IP address and a port. It covers the hosts file, local DNS on the router or in AdGuard Home and Pi-hole, a Caddy reverse proxy (about 10 MB of RAM in our test) and Tailscale MagicDNS.",
+    "We also gave the Sonarr, Radarr, Prowlarr, Jellyfin and Home Assistant pages clearer titles and descriptions with their ports and our tested setup, so it is easier to tell from a search result what the page shows.",
+    "And HomelabDeck now has a YouTube channel, @homelabdeck, with short diagram videos made from our guides: Immich instead of Google Photos, our AI stack on one GPU, free self-hosted replacements for paid apps, and Syncthing as a Dropbox with no cloud."
+  ],
+  "bodyBg": [
+    "The directory now has 34 apps and 19 guides. The new guide moves a password manager out of the homelab: Vaultwarden on an Oracle Cloud Always Free VM with 1 GB of RAM, reachable over HTTPS through a Cloudflare Tunnel, with no open web port and no home IP involved. We set it up on 2026-12-14 and measured it on 2026-12-19: the Vaultwarden container used 51 MB of RAM, cloudflared about 23 MB, and 502 vault items took 4.8 MB on disk.",
+    "The same guide shows a mistake we made. Our first daily backup job was scheduled for 03:30 on a homelab container, but the homelab is switched off at night, so for five days there was only the very first backup. The job now runs hourly and makes at most one backup per day, and we checked that the archive opens with all items intact.",
+    "The Jellyfin, Sonarr and Radarr guide has a new optional section: open the apps by name, such as sonarr.home.arpa, instead of an IP address and a port. It covers the hosts file, local DNS on the router or in AdGuard Home and Pi-hole, a Caddy reverse proxy (about 10 MB of RAM in our test) and Tailscale MagicDNS.",
+    "We also gave the Sonarr, Radarr, Prowlarr, Jellyfin and Home Assistant pages clearer titles and descriptions with their ports and our tested setup, so it is easier to tell from a search result what the page shows.",
+    "And HomelabDeck now has a YouTube channel, @homelabdeck, with short diagram videos made from our guides: Immich instead of Google Photos, our AI stack on one GPU, free self-hosted replacements for paid apps, and Syncthing as a Dropbox with no cloud."
+  ],
+  "apps": [
+    "vaultwarden",
+    "sonarr",
+    "jellyfin"
+  ]
+}
