@@ -1,0 +1,29 @@
+{
+  "slug": "2026-w52",
+  "date": "2026-12-25",
+  "titleEn": "Week 52: Navidrome, your own music streaming server",
+  "titleBg": "Week 52: Navidrome, your own music streaming server",
+  "summaryEn": "Navidrome joins the directory with a tested guide: your own music files, streamed to a browser or a phone from a 512 MB container. With measured memory use and transcoding speed on an old CPU.",
+  "summaryBg": "Navidrome joins the directory with a tested guide: your own music files, streamed to a browser or a phone from a 512 MB container. With measured memory use and transcoding speed on an old CPU.",
+  "bodyEn": [
+    "The directory now has 35 apps and 20 guides. The new one is Navidrome, a music server that turns a folder of your own files into a private streaming service with a web player. We installed version 0.65.0 from the official .deb in a small Proxmox LXC on 2026-12-19, and the guide contains the commands we ran that day.",
+    "It is one of the lightest apps we have tested. The navidrome process used 66 to 72 MB of RAM, and the whole container 83 MB of its 512 MB. The first scan of six MP3 files took 0.65 seconds, and a new file dropped into the music folder was in the library about 5 seconds later, with no button to press.",
+    "Navidrome can also shrink a song on the fly to save mobile data. On one core of our old AMD Athlon, a track of 3 minutes and 40 seconds became a 128 kbit/s Opus stream in 5.1 seconds and an MP3 in 8.5 seconds. The stream goes out while it is being converted, so the player does not wait for the whole file.",
+    "On the phone, Navidrome works with apps that speak the Subsonic API. We tested one, Symfonium on Android: it connected, showed the album and played the tracks. Symfonium is a paid app with a trial. Free Subsonic apps exist, but we have not tested them yet.",
+    "Two tips from the setup. Open the web page right after the first start, because the first visitor creates the admin account. And check your tags before you copy a big collection: Navidrome groups music by the album and artist tags, not by folder names.",
+    "There is also a new short video on our YouTube channel, @homelabdeck: Vaultwarden on a free cloud VM, based on last week's guide."
+  ],
+  "bodyBg": [
+    "The directory now has 35 apps and 20 guides. The new one is Navidrome, a music server that turns a folder of your own files into a private streaming service with a web player. We installed version 0.65.0 from the official .deb in a small Proxmox LXC on 2026-12-19, and the guide contains the commands we ran that day.",
+    "It is one of the lightest apps we have tested. The navidrome process used 66 to 72 MB of RAM, and the whole container 83 MB of its 512 MB. The first scan of six MP3 files took 0.65 seconds, and a new file dropped into the music folder was in the library about 5 seconds later, with no button to press.",
+    "Navidrome can also shrink a song on the fly to save mobile data. On one core of our old AMD Athlon, a track of 3 minutes and 40 seconds became a 128 kbit/s Opus stream in 5.1 seconds and an MP3 in 8.5 seconds. The stream goes out while it is being converted, so the player does not wait for the whole file.",
+    "On the phone, Navidrome works with apps that speak the Subsonic API. We tested one, Symfonium on Android: it connected, showed the album and played the tracks. Symfonium is a paid app with a trial. Free Subsonic apps exist, but we have not tested them yet.",
+    "Two tips from the setup. Open the web page right after the first start, because the first visitor creates the admin account. And check your tags before you copy a big collection: Navidrome groups music by the album and artist tags, not by folder names.",
+    "There is also a new short video on our YouTube channel, @homelabdeck: Vaultwarden on a free cloud VM, based on last week's guide."
+  ],
+  "apps": [
+    "navidrome",
+    "syncthing",
+    "vaultwarden"
+  ]
+}
